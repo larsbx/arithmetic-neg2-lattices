@@ -6,3 +6,6 @@ import SpecZNeg2.Kodaira
 import SpecZNeg2.Multiplicative
 import SpecZNeg2.Restrict
 import SpecZNeg2.SpecZ
+import SpecZNeg2.Graph
+import SpecZNeg2.Dtilde
+import SpecZNeg2.ADE
