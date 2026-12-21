@@ -1,0 +1,5 @@
+name = "SpecZNeg2"
+defaultTargets = ["SpecZNeg2"]
+
+[[lean_lib]]
+name = "SpecZNeg2"
