@@ -27,16 +27,23 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 | | `ADE.Combinatorial`: integral, connected, affine-free ⇒ definite | **open** (pure graph theory) |
 | | `negDef_iff_no_affine`: definite ⇔ affine-free | proved *conditional on* `ADE.Combinatorial` |
 | | `rational_path_not_negDef`: integrality cannot be dropped | proved (non-definiteness half) |
+| `Dichotomy` | `negDef_iff_no_pseudoFibre`: integral (−2)-config is definite ⇔ it carries no effective `u ≠ 0` with `u·Cᵢ ≥ 0` on its support | proved, no classification |
+| | `ADE.combinatorial_of_pseudoFibre`: `ADE.Combinatorial` follows from `PseudoFibre.ContainsAffine` | proved |
+| | `PseudoFibre.ContainsAffine`: every pseudo-fibre contains an affine configuration | **open** (no connectivity needed) |
+| `Witness` | `negDef_of_witness`: `x > 0`, `Gx ≤ 0`, strict somewhere, connected ⇒ definite | proved |
+| | `witness_excludes_pseudoFibre`: a witness and a full-support pseudo-fibre cannot coexist | proved |
 | `SpecZ` | `ArithSurface.vertical_negDef`: every fibre's (−2)-configuration is definite | proved |
 | | `F1Square`: interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` (pairing, rulings, Hodge index) | **hypothesis** |
 | | `F1Square.avoids_kodaira/avoids_cycle`: orthogonal (−2)-configs contain no affine diagram | proved *conditional on* `F1Square.hodge` |
 
 ## Open, in order
 1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
-2. `ADE.Combinatorial`: entries ≥ 2 give Ã₁; a cycle gives Ãₙ; degree ≥ 4 gives D̃₄;
-   two branch vertices give D̃ₙ; a single branch with arms `(p,q,r)`,
-   `1/(p+1)+1/(q+1)+1/(r+1) ≤ 1`, contains Ẽ₆/Ẽ₇/Ẽ₈; otherwise ADE.
-   Needs permutation invariance of `NegDef` (follows from `Q_push`).
+2. `PseudoFibre.ContainsAffine` (implies `ADE.Combinatorial`). On the support of a
+   pseudo-fibre: an entry ≥ 2 gives Ã₁, a cycle gives Ãₙ, degree ≥ 4 gives D̃₄,
+   two branch vertices give D̃ₙ, and a branch with arms `(p,q,r)` where
+   `1/(p+1)+1/(q+1)+1/(r+1) ≤ 1` gives Ẽ₆/Ẽ₇/Ẽ₈. In the remaining A/D/E shapes,
+   write an explicit witness `x` and apply `witness_excludes_pseudoFibre`.
+   No matrix-isomorphism transport is needed.
 3. Test instance of `F1Square`: an Arakelov surface (Faltings–Hriljac Hodge index).
 4. The missing input: classes playing the role of graphs of Frobenius.
 
