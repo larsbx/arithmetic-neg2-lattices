@@ -13,3 +13,12 @@ open SpecZNeg2
 #print axioms negDef_avoids_kodaira
 #print axioms negDef_avoids_cycle
 #print axioms F1Square.avoids_kodaira
+#print axioms dtilde_negSemiDef
+#print axioms dtilde_not_negDef
+#print axioms D_negDef
+#print axioms ADE.negDef
+#print axioms Affine.isotropic
+#print axioms Affine.not_negDef
+#print axioms negDef_avoids_affine
+#print axioms negDef_iff_no_affine
+#print axioms rational_path_not_negDef
