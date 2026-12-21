@@ -9,3 +9,5 @@ import SpecZNeg2.SpecZ
 import SpecZNeg2.Graph
 import SpecZNeg2.Dtilde
 import SpecZNeg2.ADE
+import SpecZNeg2.Dichotomy
+import SpecZNeg2.Witness

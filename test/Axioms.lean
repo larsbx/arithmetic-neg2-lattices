@@ -22,3 +22,11 @@ open SpecZNeg2
 #print axioms negDef_avoids_affine
 #print axioms negDef_iff_no_affine
 #print axioms rational_path_not_negDef
+#print axioms Q_sub_basis
+#print axioms clear_denominators
+#print axioms descend
+#print axioms negDef_iff_no_pseudoFibre
+#print axioms ADE.combinatorial_of_pseudoFibre
+#print axioms zariski_identity_gen
+#print axioms negDef_of_witness
+#print axioms witness_excludes_pseudoFibre
