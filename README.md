@@ -43,6 +43,9 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 | `SpecZ` | `ArithSurface.vertical_negDef`: every fibre's (−2)-configuration is definite | proved |
 | | `F1Square`: interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` (pairing, rulings, Hodge index) | **hypothesis** |
 | | `F1Square.avoids_kodaira/avoids_cycle`: orthogonal (−2)-configs contain no affine diagram | proved *conditional on* `F1Square.hodge` |
+| `Weil` | `weilHodge_iff`: for `g ≥ 0`, Hodge index on `⟨F₁, F₂, Δ, Γ⟩` (Weil's Gram matrix) ⇔ `(N − q − 1)² ≤ 4g²q`; pure algebra, attained at `(q, g, N) = (4, 1, 9)` | proved |
+| | `F1Square.Weil`: diagonal, Frobenius graph and span-level Hodge index on an `F₁`-square | **hypothesis** |
+| | `F1Square.Weil.bound`: the RH-type bound | proved *conditional on* `F1Square.Weil` |
 
 ## Open, in order
 1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
@@ -52,7 +55,10 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
    either reach another degree-3 vertex (D̃) or end in leaves. Pseudo-fibre growth
    along leaf arms then forces `∑ 1/(p+1) ≤ 1`, which gives Ẽ₆/Ẽ₇/Ẽ₈.
 3. A test instance of `F1Square` from an Arakelov surface (Faltings–Hriljac).
-4. The missing input: classes playing the role of graphs of Frobenius.
+4. The missing input: classes playing the role of graphs of Frobenius. `Weil` fixes what
+   they must satisfy: `F1Square.Weil`'s Gram matrix and span-level Hodge index give the
+   bound (`F1Square.Weil.bound`); conversely the bound is exactly that Hodge index.
+   `F1Square` still lacks the linear structure to derive `F1Square.Weil.hodge` from `hodge`.
 
 ## Build / test
 ```
