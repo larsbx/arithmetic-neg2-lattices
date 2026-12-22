@@ -20,7 +20,9 @@ Their intersection numbers are:
 `F1Square.Weil` records the classes `Δ` and `Γ` and this span-level Hodge index, which a
 hypothetical `Spec ℤ ×_{𝔽₁} Spec ℤ` would have to supply. They are **hypotheses**.
 `F1Square.hodge` does not imply them, because `F1Square` has no linear structure in
-which to form `xΔ + yΓ − aF₁ − bF₂`. Nothing here is used by the unconditional results.
+which to form `xΔ + yΓ − aF₁ − bF₂`. With that structure added (`F1Square.Linear`
+in `F1Linear`), they follow (`F1Square.Linear.weilHodge`). Nothing here is used by the
+unconditional results.
 -/
 namespace SpecZNeg2
 

@@ -18,3 +18,4 @@ import SpecZNeg2.Estar
 import SpecZNeg2.Classify
 import SpecZNeg2.ClassifyWitness
 import SpecZNeg2.Weil
+import SpecZNeg2.F1Linear
