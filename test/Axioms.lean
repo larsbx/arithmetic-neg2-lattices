@@ -30,3 +30,15 @@ open SpecZNeg2
 #print axioms zariski_identity_gen
 #print axioms negDef_of_witness
 #print axioms witness_excludes_pseudoFibre
+#print axioms Setup.nb
+#print axioms Setup.walk
+#print axioms Setup.growth
+#print axioms Setup.findBranch
+#print axioms Setup.dtilde_found
+#print axioms Setup.tstar
+#print axioms Setup.branch_affine
+#print axioms a1_found
+#print axioms pseudoFibre_containsAffine
+#print axioms ADE.combinatorial
+#print axioms negDef_iff_no_affine'
+#print axioms negDef_iff_no_affine_any
