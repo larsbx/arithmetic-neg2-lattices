@@ -42,3 +42,10 @@ open SpecZNeg2
 #print axioms ADE.combinatorial
 #print axioms negDef_iff_no_affine'
 #print axioms negDef_iff_no_affine_any
+#print axioms WitnessProof.Setup.cycle
+#print axioms WitnessProof.Setup.two_branch
+#print axioms WitnessProof.Setup.closed_witness
+#print axioms WitnessProof.Setup.Star.contra
+#print axioms WitnessProof.pseudoFibre_containsAffine
+#print axioms WitnessProof.ade_combinatorial
+#print axioms WitnessProof.negDef_iff_not_containsAffine

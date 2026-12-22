@@ -37,6 +37,9 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 | `Star` | `dtilde_found`: a walk between two degree-3 vertices dominates D̃ₖ₊₄ | proved |
 | `Estar` | `tstar`: three disjoint arms embed Ẽ₆/Ẽ₇/Ẽ₈ (label tables checked by `decide`) | proved |
 | `Classify` | `pseudoFibre_containsAffine`; **`negDef_iff_no_affine_any`**: an integral (−2)-configuration is negative definite ⇔ it contains no affine Kodaira configuration | proved |
+| `ClassifyWitness` | `WitnessProof.pseudoFibre_containsAffine`: second proof via the dual witness — centre `1`, depth `j` on an arm of length `p` gets `(p+1−j)/(p+1)`, so `Gx = 0` on arms and `(Gx)(c) = 1 − ∑ 1/(p+1)`; otherwise Ẽ₆/Ẽ₇/Ẽ₈ embed | proved |
+| | `WitnessProof.Setup.closed_witness`: witness on a support subset closed under support edges excludes the pseudo-fibre | proved |
+| | `WitnessProof.negDef_iff_not_containsAffine`: definite ⇔ affine-free, no connectivity | proved |
 | `SpecZ` | `ArithSurface.vertical_negDef`: every fibre's (−2)-configuration is definite | proved |
 | | `F1Square`: interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` (pairing, rulings, Hodge index) | **hypothesis** |
 | | `F1Square.avoids_kodaira/avoids_cycle`: orthogonal (−2)-configs contain no affine diagram | proved *conditional on* `F1Square.hodge` |
