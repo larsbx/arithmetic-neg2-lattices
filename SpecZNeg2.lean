@@ -17,3 +17,4 @@ import SpecZNeg2.Star
 import SpecZNeg2.Estar
 import SpecZNeg2.Classify
 import SpecZNeg2.ClassifyWitness
+import SpecZNeg2.Weil

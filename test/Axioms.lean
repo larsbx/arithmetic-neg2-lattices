@@ -49,3 +49,7 @@ open SpecZNeg2
 #print axioms WitnessProof.pseudoFibre_containsAffine
 #print axioms WitnessProof.ade_combinatorial
 #print axioms WitnessProof.negDef_iff_not_containsAffine
+#print axioms weilHodge_iff_form
+#print axioms weilHodge_iff
+#print axioms weilHodge_boundary
+#print axioms F1Square.Weil.bound
