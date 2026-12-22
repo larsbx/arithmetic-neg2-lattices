@@ -11,3 +11,8 @@ import SpecZNeg2.Dtilde
 import SpecZNeg2.ADE
 import SpecZNeg2.Dichotomy
 import SpecZNeg2.Witness
+import SpecZNeg2.Search
+import SpecZNeg2.Walk
+import SpecZNeg2.Star
+import SpecZNeg2.Estar
+import SpecZNeg2.Classify
