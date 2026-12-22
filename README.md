@@ -46,6 +46,10 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 | `Weil` | `weilHodge_iff`: for `g ≥ 0`, Hodge index on `⟨F₁, F₂, Δ, Γ⟩` (Weil's Gram matrix) ⇔ `(N − q − 1)² ≤ 4g²q`; pure algebra, attained at `(q, g, N) = (4, 1, 9)` | proved |
 | | `F1Square.Weil`: diagonal, Frobenius graph and span-level Hodge index on an `F₁`-square | **hypothesis** |
 | | `F1Square.Weil.bound`: the RH-type bound | proved *conditional on* `F1Square.Weil` |
+| `F1Linear` | `spanHodge_iff`: for a Gram matrix of classes plus rulings (`F₁² = F₂² = 0`, `F₁·F₂ = 1`), Hodge index on the span ⇔ the projected kernel `Cᵢ·Cⱼ − (Cᵢ·F₁)(Cⱼ·F₂) − (Cᵢ·F₂)(Cⱼ·F₁)` is negative semidefinite; pure algebra | proved |
+| | `F1Square.Linear`: sums, rational multiples, bilinear symmetric pairing, ruling numerics, nonzero-square classes independent | **hypothesis** |
+| | `Linear.kernel_negSemiDef`: for any classes, e.g. `Δ, Γ_{λ₁}, …, Γ_{λ_k}`, the projected kernel is semidefinite (finite Weil positivity) | proved *conditional on* `F1Square.hodge` + `Linear` |
+| | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
 
 ## Open, in order
 1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
@@ -58,7 +62,10 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 4. The missing input: classes playing the role of graphs of Frobenius. `Weil` fixes what
    they must satisfy: `F1Square.Weil`'s Gram matrix and span-level Hodge index give the
    bound (`F1Square.Weil.bound`); conversely the bound is exactly that Hodge index.
-   `F1Square` still lacks the linear structure to derive `F1Square.Weil.hodge` from `hodge`.
+   With the linear structure of `F1Square.Linear`, `hodge` implies it (`Linear.weilHodge`),
+   and for any finite family of Frobenius graphs it gives a semidefinite projected kernel.
+   By Weil's criterion (1952, not formalised here) semidefiniteness of the full
+   explicit-formula kernel is RH for ζ. What is missing is the classes themselves.
 
 ## Build / test
 ```

@@ -53,3 +53,8 @@ open SpecZNeg2
 #print axioms weilHodge_iff
 #print axioms weilHodge_boundary
 #print axioms F1Square.Weil.bound
+#print axioms spanHodge_iff
+#print axioms F1Square.Linear.spanHodge
+#print axioms F1Square.Linear.kernel_negSemiDef
+#print axioms F1Square.Linear.weilHodge
+#print axioms F1Square.Linear.weil_bound
