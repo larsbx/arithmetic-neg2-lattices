@@ -61,6 +61,7 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 | | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
 | `Realize` | `latticeSquare`, `latticeLinear`: a symmetric matrix with two rulings and `D ⊥ F₁, F₂ ⇒ D² ≤ 0` is a linear `F₁`-square (numerical independence; strictness via `radical`) | proved |
 | | `weil_realizable`: for `g ≥ 0`, some linear `F₁`-square has classes `Δ, Γ` with Weil's numerics **iff** `(N − q − 1)² ≤ 4g²q`. The interface imposes exactly the bound | proved |
+| | `kernel_realizable`: a ruled Gram matrix of classes `C₁, …, C_k` is realized in some linear `F₁`-square **iff** its projected Frobenius kernel is negative semidefinite. The interface imposes exactly finite Weil positivity | proved |
 | `Countermodel` | `hodge_not_imp_weilHodge`: abstract `F1Square.hodge` does **not** imply `WeilHodge`. Four named classes with `weilGram 4 1 10`: none is orthogonal to both rulings, so `hodge` is vacuous, yet `weilVec 4 5 2` has `Q = 18` | proved |
 | | `indep_one_needed`: closure under combinations and a bilinear pairing are not enough either. Without `indep_one`, `WeilHodge 4 1 10` still fails | proved |
 
@@ -83,7 +84,8 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
    By Weil's criterion (1952, not formalised here) semidefiniteness of the full
    explicit-formula kernel is RH for ζ. Conversely `weil_realizable` shows the
    interface is consistent with any `(q, g, N)` obeying the bound, so it rules out
-   nothing more. What is missing is the classes themselves.
+   nothing more; `kernel_realizable` says the same for any finite family of classes:
+   realizable iff the projected kernel is semidefinite. What is missing is the classes themselves.
 
 ## Build / test
 ```
