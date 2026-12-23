@@ -20,3 +20,4 @@ import SpecZNeg2.ClassifyWitness
 import SpecZNeg2.Weil
 import SpecZNeg2.F1Linear
 import SpecZNeg2.Realize
+import SpecZNeg2.Countermodel

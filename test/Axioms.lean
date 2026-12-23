@@ -67,3 +67,10 @@ open SpecZNeg2
 #print axioms latticeSquare
 #print axioms latticeLinear
 #print axioms weil_realizable
+#print axioms Q_weilVec_5_2
+#print axioms not_weilHodge_4_1_10
+#print axioms fourSquare
+#print axioms hodge_not_imp_weilHodge
+#print axioms flatSquare_laws
+#print axioms flatSquare_gram
+#print axioms indep_one_needed
