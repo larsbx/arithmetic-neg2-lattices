@@ -85,8 +85,8 @@ theorem app_eq (i : Fin n) : app σ.G (toQ σ.u) i = -2 * σ.U i + σ.lsum (σ.n
 theorem two_le {i : Fin n} (h : σ.u i ≠ 0) : 2 * σ.U i ≤ σ.lsum (σ.nbrs i) := by
   have := σ.pf i h; rw [app_eq] at this; grind
 
-theorem lsum_one (a : Fin n) : σ.lsum [a] = σ.U a := by simp [lsum]; grind
-theorem lsum_two (a b : Fin n) : σ.lsum [a, b] = σ.U a + σ.U b := by simp [lsum]; grind
+theorem lsum_one (a : Fin n) : σ.lsum [a] = σ.U a := by simp [lsum] <;> grind
+theorem lsum_two (a b : Fin n) : σ.lsum [a, b] = σ.U a + σ.U b := by simp [lsum] <;> grind
 theorem lsum_three (a b c : Fin n) : σ.lsum [a, b, c] = σ.U a + σ.U b + σ.U c := by
   simp [lsum]; grind
 
@@ -113,7 +113,7 @@ theorem cycle (f : Nat → Fin n) (i0 L : Nat) (hL : 3 ≤ L)
   obtain ⟨m, rfl⟩ : ∃ m, L = m + 3 := ⟨L - 3, by omega⟩
   have dom : ∀ x y : Fin (m+3), cyc (m+3) x y ≤ σ.G (f (i0 + x.val)) (f (i0 + y.val)) := by
     intro x y
-    unfold cyc
+    unfold cyc cycOver
     by_cases hxy : x = y
     · subst hxy; simp only [ite_true, σ.diag]; decide
     · simp only [hxy, ite_false]

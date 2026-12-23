@@ -58,3 +58,8 @@ open SpecZNeg2
 #print axioms F1Square.Linear.kernel_negSemiDef
 #print axioms F1Square.Linear.weilHodge
 #print axioms F1Square.Linear.weil_bound
+#print axioms Q_toK_eq_zero_of_kernel
+#print axioms fibre_isotropic_over
+#print axioms cycOver_isotropic
+#print axioms F1Square.avoids_kodaira
+#print axioms F1Square.avoids_cycle

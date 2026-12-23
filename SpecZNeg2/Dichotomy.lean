@@ -26,14 +26,8 @@ namespace SpecZNeg2
 
 /-! ### Linear algebra -/
 
-/-- `(G v)ᵢ = v · Cᵢ`. -/
-def app {n : Nat} (G : Mat n) (v : Vec n) (i : Fin n) : Rat := sum n (fun j => G i j * v j)
 
 def basis {n : Nat} (a : Fin n) : Vec n := fun j => if j = a then 1 else 0
-
-theorem Q_eq_sum_app {n : Nat} (G : Mat n) (v : Vec n) :
-    Q G v = sum n (fun i => v i * app G v i) :=
-  sum_congr n fun i => by unfold app; rw [← sum_mul_left]; exact sum_congr n fun j => by grind
 
 theorem sum_mul_basis {n : Nat} (a : Fin n) (f : Fin n → Rat) :
     sum n (fun j => f j * basis a j) = f a := by
@@ -220,7 +214,7 @@ theorem descend {n : Nat} {G : Mat n} (hZ : Integral G) (hS : Symm G) (hd : ∀ 
     · subst h
       have : ((u j - 1 : Nat) : Int) = (u j : Int) - 1 := by omega
       simp only [ite_true, this, Rat.intCast_sub]; rfl
-    · simp [h]; grind
+    · simp [h] <;> grind
   have hQ' : Q G (toQ u') = Q G (toQ u) - 2 * app G (toQ u) a + G a a := by
     rw [htoQ, Q_sub_basis hS]
   -- the new divisor is nonzero

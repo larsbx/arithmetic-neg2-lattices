@@ -348,9 +348,9 @@ theorem cycle (P : Walk C) (hm : 2 ≤ P.m) (close : C.E (P.v P.m) (P.v 0)) : Fa
     Fin.ext (inj _ _ (by have := a.isLt; omega) (by have := b.isLt; omega) h)
   refine C.hna ⟨.A (k+2) (by omega), φ, hφ, C.dom hφ (fun (i : Fin (k+3)) => ?_)
     fun (i j : Fin (k+3)) hij => ?_⟩
-  · show cyc (k+3) i i = -2; simp [cyc]
+  · show cyc (k+3) i i = -2; simp [cyc, cycOver]
   · show cyc (k+3) i j ≤ 0 ∨ cyc (k+3) i j ≤ C.G (φ i) (φ j)
-    unfold cyc
+    unfold cyc cycOver
     split
     · exact absurd ‹_› hij
     split

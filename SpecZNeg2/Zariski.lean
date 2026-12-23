@@ -92,14 +92,14 @@ def Mat.drop0 {n : Nat} (M : Mat (n+1)) : Mat n := fun i j => M i.succ j.succ
 /-- Extend by zero at component `0`. -/
 def Vec.ext0 {n : Nat} (v : Vec n) : Vec (n+1) := fun i => Fin.cases 0 v i
 
-theorem Q_ext0 {n : Nat} (M : Mat (n+1)) (v : Vec n) : Q M v.ext0 = Q M.drop0 v := by
+theorem Q_ext0 {n : Nat} (M : Mat (n+1)) (v : Vec n) : Q M (Vec.ext0 v) = Q M.drop0 v := by
   unfold Q
   rw [sum_succ_zero]
-  have h0 : sum (n+1) (fun j => M 0 j * v.ext0 0 * v.ext0 j) = 0 :=
+  have h0 : sum (n+1) (fun j => M 0 j * (Vec.ext0 v) 0 * (Vec.ext0 v) j) = 0 :=
     sum_eq_zero _ fun j => by simp [Vec.ext0]
   rw [h0]
   refine (by grind : ∀ a b : Rat, a = b → 0 + a = b) _ _ (sum_congr n fun i => ?_)
-  rw [sum_succ_zero]; simp [Vec.ext0, Mat.drop0]; grind
+  rw [sum_succ_zero]; simp [Vec.ext0, Mat.drop0] <;> grind
 
 /-- **Strict Zariski.** If the fibre is connected, deleting any one component
 (here `0`, the identity component) leaves a negative *definite* configuration. -/
@@ -108,10 +108,10 @@ theorem negDef_drop0 {n : Nat} {M : Mat (n+1)} {m : Vec (n+1)}
     (hconn : ∀ j, Reach M 0 j) : NegDef M.drop0 := by
   intro v ⟨i, hvi⟩
   rw [← Q_ext0]
-  have hle := zariski hS hO hm hK v.ext0
+  have hle := zariski hS hO hm hK (Vec.ext0 v)
   apply Classical.byContradiction; intro hlt
-  have hQ : Q M v.ext0 = 0 := by grind
-  have hz : ∀ j, Reach M 0 j → v.ext0 j = 0 := by
+  have hQ : Q M (Vec.ext0 v) = 0 := by grind
+  have hz : ∀ j, Reach M 0 j → (Vec.ext0 v) j = 0 := by
     intro j hj
     induction hj with
     | base => simp [Vec.ext0]

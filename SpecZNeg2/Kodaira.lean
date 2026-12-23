@@ -64,16 +64,35 @@ def Kodaira.config (t : Kodaira) : IMat t.rank := t.fibre.drop0
 theorem fibre_negSemiDef (t : Kodaira) : NegSemiDef t.fibre.toRat := by
   cases t <;> exact zariski_int (m := Kodaira.mult _) (by decide) (by decide) (by decide) (by decide)
 
-theorem fibre_isotropic (t : Kodaira) : Q t.fibre.toRat t.mult.toRat = 0 := by
-  cases t <;> exact Q_eq_zero_of_kernel (by decide)
+section Over
+universe u
+attribute [local instance] Lean.Grind.Ring.intCast
+variable {K : Type u} [Lean.Grind.CommRing K]
+
+/-- The multiplicity vector is isotropic, over any ring. -/
+theorem fibre_isotropic_over (t : Kodaira) : Q (t.fibre.toK K) (t.mult.toK K) = 0 := by
+  cases t <;> exact Q_toK_eq_zero_of_kernel (by decide)
+
+variable [LE K] [LT K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+
+theorem mult_nonneg_over (t : Kodaira) (i : Fin (t.rank + 1)) : 0 ≤ t.mult.toK K i :=
+  Lean.Grind.OrderedRing.nonneg_intCast_of_nonneg _ (by revert i; cases t <;> decide)
+
+theorem mult_nonzero_over (t : Kodaira) : NonZero (t.mult.toK K) :=
+  ⟨0, fun h => by
+    have := Lean.Grind.OrderedRing.pos_intCast_of_pos (R := K) (t.mult 0) (by cases t <;> decide)
+    simp only [IVec.toK] at h; grind⟩
+
+end Over
+
+theorem fibre_isotropic (t : Kodaira) : Q t.fibre.toRat t.mult.toRat = 0 :=
+  fibre_isotropic_over (K := Rat) t
 
 theorem mult_nonneg (t : Kodaira) (i : Fin (t.rank + 1)) : 0 ≤ t.mult.toRat i :=
-  Rat.intCast_nonneg.mpr (by revert i; cases t <;> decide)
+  mult_nonneg_over (K := Rat) t i
 
 theorem mult_nonzero (t : Kodaira) : NonZero t.mult.toRat :=
-  ⟨0, fun h => by
-    have h' : t.mult 0 = 0 := Rat.intCast_inj.mp (by simpa [IVec.toRat] using h)
-    revert h'; cases t <;> decide⟩
+  mult_nonzero_over (K := Rat) t
 
 theorem fibre_not_negDef (t : Kodaira) : ¬ NegDef t.fibre.toRat := by
   cases t <;> exact not_negDef_int (m := Kodaira.mult _) 0 (by decide) (by decide)
