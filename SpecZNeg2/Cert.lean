@@ -18,6 +18,30 @@ abbrev IVec (n : Nat) := Fin n → Int
 def IMat.toRat {n : Nat} (A : IMat n) : Mat n := fun i j => (A i j : Rat)
 def IVec.toRat {n : Nat} (b : IVec n) : Vec n := fun i => (b i : Rat)
 
+section Cast
+universe u
+attribute [local instance] Lean.Grind.Ring.intCast
+variable (K : Type u) [Lean.Grind.CommRing K]
+
+/-- Integer data in any `grind` ring (`toRat` is the case `K = Rat`). -/
+def IMat.toK {n : Nat} (A : IMat n) : MatOver K n := fun i j => ((A i j : Int) : K)
+def IVec.toK {n : Nat} (b : IVec n) : VecOver K n := fun i => ((b i : Int) : K)
+
+variable {K}
+
+/-- A kernel vector is isotropic, in any ring. -/
+theorem Q_toK_eq_zero_of_kernel {n : Nat} {A : IMat n} {m : IVec n}
+    (hK : ∀ i, sumZ n (fun j => A i j * m j) = 0) : Q (A.toK K) (m.toK K) = 0 := by
+  have : Q (A.toK K) (m.toK K)
+      = sum n (fun a => ((m a : Int) : K) * ((sumZ n (fun b => A a b * m b) : Int) : K)) := by
+    unfold Q
+    exact sum_congr n fun a => by
+      rw [← sum_cast, ← sum_mul_left]
+      exact sum_congr n fun b => by simp [IMat.toK, IVec.toK, Lean.Grind.Ring.intCast_mul]; grind
+  rw [this, sum_eq_zero n fun a => by rw [hK a]; simp [Lean.Grind.Ring.intCast_zero]]
+
+end Cast
+
 /-- `∑ᵢ∑ⱼ (∑ₖ fₖᵢ gₖ fₖⱼ) vᵢ vⱼ = ∑ₖ gₖ (∑ᵢ fₖᵢ vᵢ)²`. -/
 theorem quad_expand {n : Nat} (f : Fin n → Fin n → Rat) (g : Fin n → Rat) (v : Vec n) :
     sum n (fun i => sum n (fun j => sum n (fun k => f k i * g k * f k j) * v i * v j))
@@ -126,13 +150,8 @@ theorem zariski_int {n : Nat} {A : IMat n} {m : IVec n}
 
 /-- A kernel vector is isotropic. -/
 theorem Q_eq_zero_of_kernel {n : Nat} {A : IMat n} {m : IVec n}
-    (hK : ∀ i, sumZ n (fun j => A i j * m j) = 0) : Q A.toRat m.toRat = 0 := by
-  have : Q A.toRat m.toRat = sum n (fun a => (m a : Rat) * ((sumZ n (fun b => A a b * m b) : Int) : Rat)) := by
-    unfold Q
-    exact sum_congr n fun a => by
-      rw [← sum_cast, ← sum_mul_left]
-      exact sum_congr n fun b => by simp [IMat.toRat, IVec.toRat, Rat.intCast_mul]; grind
-  rw [this, sum_eq_zero n fun a => by rw [hK a]; simp]
+    (hK : ∀ i, sumZ n (fun j => A i j * m j) = 0) : Q A.toRat m.toRat = 0 :=
+  Q_toK_eq_zero_of_kernel (K := Rat) hK
 
 /-- The multiplicity vector is isotropic, so the fibre form is not definite. -/
 theorem not_negDef_int {n : Nat} {A : IMat n} {m : IVec n} (i : Fin n) (hi : m i ≠ 0)

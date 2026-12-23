@@ -53,35 +53,43 @@ negative definite: positivity forces finiteness fibre by fibre. -/
 theorem ArithSurface.vertical_negDef (X : ArithSurface) (p : Nat) : NegDef (X.fibre p).config :=
   (X.fibre p).config_negDef
 
-/-! ### Affine obstructions in an arbitrary intersection lattice -/
+/-! ### Affine obstructions in an arbitrary intersection lattice
+
+Over any ordered field `K` (core's `grind` classes; `Rat` and Mathlib's `ℝ` are
+instances), since Arakelov-type pairings take real values. -/
+
+section Over
+universe u
+variable {K : Type u} [Lean.Grind.CommRing K] [LE K] [LT K] [Std.LawfulOrderLT K]
+  [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
 
 /-- A negative definite configuration dominates no Kodaira fibre. -/
-theorem negDef_avoids_kodaira {n : Nat} {G : Mat n} (hG : NegDef G) (t : Kodaira)
+theorem negDef_avoids_kodaira {n : Nat} {G : MatOver K n} (hG : NegDef G) (t : Kodaira)
     {φ : Fin (t.rank + 1) → Fin n} (hφ : ∀ a b, φ a = φ b → a = b)
-    (hdom : ∀ i j, t.fibre.toRat i j ≤ G (φ i) (φ j)) : False :=
-  no_affine_sub hG hφ hdom (mult_nonneg t) (mult_nonzero t) (fibre_isotropic t)
+    (hdom : ∀ i j, t.fibre.toK K i j ≤ G (φ i) (φ j)) : False :=
+  no_affine_sub hG hφ hdom (mult_nonneg_over t) (mult_nonzero_over t) (fibre_isotropic_over t)
 
 /-- A negative definite configuration dominates no cycle of (−2)-curves. -/
-theorem negDef_avoids_cycle {n N : Nat} {G : Mat n} (hG : NegDef G) (hN : 3 ≤ N)
+theorem negDef_avoids_cycle {n N : Nat} {G : MatOver K n} (hG : NegDef G) (hN : 3 ≤ N)
     {φ : Fin N → Fin n} (hφ : ∀ a b, φ a = φ b → a = b)
-    (hdom : ∀ i j, cyc N i j ≤ G (φ i) (φ j)) : False := by
-  refine no_affine_sub hG hφ hdom (δ := ones N) (fun i => Rat.le_of_lt (ones_pos N i))
-    ⟨⟨0, by omega⟩, by simp [ones]⟩ ?_
-  have : Q (cyc N) (ones N) = sum N (fun i => 1 * sum N (fun j => cyc N i j * ones N j)) :=
-    sum_congr N fun i => by rw [← sum_mul_left]; exact sum_congr N fun j => by simp [ones]
-  rw [this, sum_eq_zero N fun i => by rw [cyc_kernel hN i]; grind]
+    (hdom : ∀ i j, cycOver K N i j ≤ G (φ i) (φ j)) : False := by
+  have h01 := Lean.Grind.OrderedRing.zero_lt_one (R := K)
+  exact no_affine_sub hG hφ hdom (δ := onesOver K N)
+    (fun _ => by simp only [onesOver]; exact Std.le_of_lt h01)
+    ⟨⟨0, by omega⟩, fun h => by simp only [onesOver] at h; grind⟩ (cycOver_isotropic hN)
 
 /-! ### The hypothetical `Spec ℤ ×_{𝔽₁} Spec ℤ` -/
 
 /-- Gram matrix of a family of classes. -/
-def gram {C : Type} (pair : C → C → Rat) {n : Nat} (e : Fin n → C) : Mat n :=
+def gram {C : Type} (pair : C → C → K) {n : Nat} (e : Fin n → C) : MatOver K n :=
   fun i j => pair (e i) (e j)
 
-/-- Interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` required by the programme. Hypotheses, not
-constructions. -/
+variable (K) in
+/-- Interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` required by the programme, with pairing values in
+an ordered field `K`. Hypotheses, not constructions. -/
 structure F1Square where
   Cl : Type
-  pair : Cl → Cl → Rat
+  pair : Cl → Cl → K
   /-- the two rulings: fibres of the two projections to `Spec ℤ` -/
   F₁ : Cl
   F₂ : Cl
@@ -92,22 +100,24 @@ structure F1Square where
     Indep e → NegDef (gram pair e)
 
 /-- (−2)-classes meeting transversally: the Gram matrix is an intersection matrix. -/
-def IsMinusTwoConfig {C : Type} (pair : C → C → Rat) {n : Nat} (e : Fin n → C) : Prop :=
+def IsMinusTwoConfig {C : Type} (pair : C → C → K) {n : Nat} (e : Fin n → C) : Prop :=
   (∀ i, pair (e i) (e i) = -2) ∧ ∀ i j, i ≠ j → 0 ≤ pair (e i) (e j)
 
 /-- **Conditional theorem.** On a hypothetical `F₁`-square, every independent
 (−2)-configuration orthogonal to both rulings is negative definite and therefore
 contains no affine Kodaira sub-configuration. -/
-theorem F1Square.avoids_kodaira (S : F1Square) {n : Nat} (e : Fin n → S.Cl)
+theorem F1Square.avoids_kodaira (S : F1Square K) {n : Nat} (e : Fin n → S.Cl)
     (horth : ∀ i, S.pair (e i) S.F₁ = 0 ∧ S.pair (e i) S.F₂ = 0) (hind : S.Indep e)
     (t : Kodaira) {φ : Fin (t.rank + 1) → Fin n} (hφ : ∀ a b, φ a = φ b → a = b)
-    (hdom : ∀ i j, t.fibre.toRat i j ≤ S.pair (e (φ i)) (e (φ j))) : False :=
+    (hdom : ∀ i j, t.fibre.toK K i j ≤ S.pair (e (φ i)) (e (φ j))) : False :=
   negDef_avoids_kodaira (S.hodge e horth hind) t hφ hdom
 
-theorem F1Square.avoids_cycle (S : F1Square) {n N : Nat} (e : Fin n → S.Cl)
+theorem F1Square.avoids_cycle (S : F1Square K) {n N : Nat} (e : Fin n → S.Cl)
     (horth : ∀ i, S.pair (e i) S.F₁ = 0 ∧ S.pair (e i) S.F₂ = 0) (hind : S.Indep e)
     (hN : 3 ≤ N) {φ : Fin N → Fin n} (hφ : ∀ a b, φ a = φ b → a = b)
-    (hdom : ∀ i j, cyc N i j ≤ S.pair (e (φ i)) (e (φ j))) : False :=
+    (hdom : ∀ i j, cycOver K N i j ≤ S.pair (e (φ i)) (e (φ j))) : False :=
   negDef_avoids_cycle (S.hodge e horth hind) hN hφ hdom
+
+end Over
 
 end SpecZNeg2

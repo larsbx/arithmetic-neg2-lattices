@@ -63,11 +63,11 @@ theorem dtilde_kernel {n : Nat} (hn : 1 ≤ n) : IsKernel (dtilde n) (dMult n) :
   by_cases h0 : v = 0
   · subst h0
     rw [dNbr [⟨2, by omega⟩] (by dnodup) (by dnbr)]
-    simp [dMult]; grind
+    simp [dMult] <;> grind
   by_cases h1 : v = 1
   · subst h1
     rw [dNbr [⟨2, by omega⟩] (by dnodup) (by dnbr)]
-    simp [dMult]; grind
+    simp [dMult] <;> grind
   by_cases h2 : v = 2
   · subst h2
     rw [dNbr [⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩] (by dnodup) (by dnbr)]

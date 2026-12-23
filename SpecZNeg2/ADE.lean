@@ -96,10 +96,7 @@ def Affine.null : (t : Affine) → Vec t.size
   | .E7 => Kodaira.IIIstar.mult.toRat
   | .E8 => Kodaira.IIstar.mult.toRat
 
-theorem cyc_isotropic {N : Nat} (hN : 3 ≤ N) : Q (cyc N) (ones N) = 0 := by
-  have : Q (cyc N) (ones N) = sum N (fun i => 1 * sum N (fun j => cyc N i j * ones N j)) :=
-    sum_congr N fun i => by rw [← sum_mul_left]; exact sum_congr N fun j => by simp [ones]
-  rw [this, sum_eq_zero N fun i => by rw [cyc_kernel hN i]; grind]
+theorem cyc_isotropic {N : Nat} (hN : 3 ≤ N) : Q (cyc N) (ones N) = 0 := cycOver_isotropic hN
 
 theorem Affine.null_nonneg : (t : Affine) → ∀ i, 0 ≤ t.null i
   | .A 0 h => absurd h (by decide)
@@ -116,7 +113,7 @@ theorem Affine.null_nonzero : (t : Affine) → NonZero t.null
   | .A 0 h => absurd h (by decide)
   | .A 1 _ => mult_nonzero .III
   | .A (n+2) _ => ⟨⟨0, by show 0 < n + 3; omega⟩, by
-      show ones (n+3) ⟨0, by omega⟩ ≠ 0; simp [ones]⟩
+      show ones (n+3) ⟨0, by omega⟩ ≠ 0; simp [ones, onesOver]⟩
   | .D 0 h | .D 1 h | .D 2 h | .D 3 h => absurd h (by decide)
   | .D 4 _ => mult_nonzero .I0star
   | .D (n+5) _ => ⟨⟨0, by show 0 < n + 6; omega⟩, fun h => by

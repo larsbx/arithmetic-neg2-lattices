@@ -17,15 +17,22 @@ def cycAdj (N : Nat) (i j : Fin N) : Prop :=
 
 instance (N : Nat) (i j : Fin N) : Decidable (cycAdj N i j) := by unfold cycAdj; infer_instance
 
-/-- Intersection matrix of the `I_N` fibre. -/
-def cyc (N : Nat) : Mat N := fun i j => if i = j then -2 else if cycAdj N i j then 1 else 0
+universe u
 
-def ones (N : Nat) : Vec N := fun _ => 1
+/-- Intersection matrix of the `I_N` fibre, over any `grind` ring. -/
+def cycOver (K : Type u) [Lean.Grind.CommRing K] (N : Nat) : MatOver K N :=
+  fun i j => if i = j then -2 else if cycAdj N i j then 1 else 0
 
-theorem ones_pos (N : Nat) (i : Fin N) : 0 < ones N i := by simp [ones]; decide
+def onesOver (K : Type u) [Lean.Grind.CommRing K] (N : Nat) : VecOver K N := fun _ => 1
+
+/-- The rational cycle and its null root. -/
+abbrev cyc (N : Nat) : Mat N := cycOver Rat N
+abbrev ones (N : Nat) : Vec N := onesOver Rat N
+
+theorem ones_pos (N : Nat) (i : Fin N) : 0 < ones N i := by simp [ones, onesOver]; decide
 
 theorem cyc_symm (N : Nat) : Symm (cyc N) := fun i j => by
-  unfold cyc cycAdj
+  unfold cyc cycOver cycAdj
   by_cases h : i = j
   · subst h; rfl
   · have h' : ¬ j = i := fun e => h e.symm
@@ -37,7 +44,7 @@ theorem cyc_symm (N : Nat) : Symm (cyc N) := fun i j => by
       simp only [ha, hb, ite_false]
 
 theorem cyc_offDiag (N : Nat) : OffDiagNonneg (cyc N) := fun i j h => by
-  unfold cyc; simp only [h, ite_false]; split <;> decide
+  unfold cyc cycOver; simp only [h, ite_false]; split <;> decide
 
 /-- Successor and predecessor on the cycle. -/
 def nxt {N : Nat} (i : Fin N) : Fin N :=
@@ -45,25 +52,35 @@ def nxt {N : Nat} (i : Fin N) : Fin N :=
 def prv {N : Nat} (i : Fin N) : Fin N :=
   ⟨if i.val = 0 then N - 1 else i.val - 1, by have := i.isLt; split <;> omega⟩
 
-/-- Row `i` of `cyc N` is `-2 eᵢ + e_{nxt i} + e_{prv i}` (the three are distinct for `N ≥ 3`). -/
-theorem cyc_row {N : Nat} (hN : 3 ≤ N) (i j : Fin N) :
-    cyc N i j * ones N j
+section Over
+variable {K : Type u} [Lean.Grind.CommRing K]
+
+/-- Row `i` of `cycOver K N` is `-2 eᵢ + e_{nxt i} + e_{prv i}` (distinct for `N ≥ 3`). -/
+theorem cycOver_row {N : Nat} (hN : 3 ≤ N) (i j : Fin N) :
+    cycOver K N i j * onesOver K N j
       = (if j = i then -2 else 0) + (if j = nxt i then 1 else 0) + (if j = prv i then 1 else 0) := by
   have hi := i.isLt; have hj := j.isLt
-  simp only [cyc, cycAdj, ones, nxt, prv, Fin.ext_iff]
+  simp only [cycOver, cycAdj, onesOver, nxt, prv, Fin.ext_iff]
   grind
 
-theorem cyc_kernel {N : Nat} (hN : 3 ≤ N) : IsKernel (cyc N) (ones N) := fun i => by
-  rw [sum_congr N (cyc_row hN i), sum_add, sum_add, sum_ite_eq, sum_ite_eq, sum_ite_eq]; grind
+theorem cycOver_kernel {N : Nat} (hN : 3 ≤ N) : IsKernel (cycOver K N) (onesOver K N) := fun i => by
+  rw [sum_congr N (cycOver_row hN i), sum_add, sum_add, sum_ite_eq, sum_ite_eq, sum_ite_eq]; grind
+
+/-- `δ = (1,…,1)` is isotropic for the `N`-cycle. -/
+theorem cycOver_isotropic {N : Nat} (hN : 3 ≤ N) : Q (cycOver K N) (onesOver K N) = 0 := by
+  rw [Q_eq_sum_app, sum_eq_zero N fun i => by
+    unfold app; rw [cycOver_kernel hN i]; grind]
+
+end Over
+
+theorem cyc_kernel {N : Nat} (hN : 3 ≤ N) : IsKernel (cyc N) (ones N) := cycOver_kernel hN
 
 theorem cyc_negSemiDef {N : Nat} (hN : 3 ≤ N) : NegSemiDef (cyc N) :=
   zariski (cyc_symm N) (cyc_offDiag N) (ones_pos N) (cyc_kernel hN)
 
-theorem cyc_not_negDef {N : Nat} (hN : 3 ≤ N) : ¬ NegDef (cyc N) := by
-  refine not_negDef_of_isotropic (v := ones N) ⟨⟨0, by omega⟩, by simp [ones]⟩ ?_
-  have : Q (cyc N) (ones N) = sum N (fun i => 1 * sum N (fun j => cyc N i j * ones N j)) :=
-    sum_congr N fun i => by rw [← sum_mul_left]; exact sum_congr N fun j => by simp [ones]
-  rw [this, sum_eq_zero N fun i => by rw [cyc_kernel hN i]; grind]; grind
+theorem cyc_not_negDef {N : Nat} (hN : 3 ≤ N) : ¬ NegDef (cyc N) :=
+  not_negDef_of_isotropic (v := ones N) ⟨⟨0, by omega⟩, by simp [ones, onesOver]⟩
+    (by rw [cycOver_isotropic hN]; exact Std.le_refl _)
 
 theorem cyc_reach {N : Nat} (hN : 3 ≤ N) (j : Fin N) : Reach (cyc N) ⟨0, by omega⟩ j := by
   obtain ⟨k, hk⟩ := j
@@ -72,7 +89,7 @@ theorem cyc_reach {N : Nat} (hN : 3 ≤ N) (j : Fin N) : Reach (cyc N) ⟨0, by 
   | succ k ih =>
     refine .step (i := ⟨k, by omega⟩) (ih (by omega)) ?_
     have hne : ¬ (⟨k, by omega⟩ : Fin N) = ⟨k+1, hk⟩ := by simp [Fin.ext_iff]
-    simp only [cyc, hne, ite_false, cycAdj]
+    simp only [cyc, cycOver, hne, ite_false, cycAdj]
     simp only [true_or, ite_true]; decide
 
 /-- **`A_n` is negative definite for every `n ≥ 2`**: the `I_{n+1}` fibre minus its

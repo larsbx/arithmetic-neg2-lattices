@@ -6,6 +6,15 @@ Lean 4.36, **core only** (no Mathlib). Every theorem below is kernel-checked;
 axioms are exactly `propext`, `Classical.choice`, `Quot.sound`; no `sorry`,
 no `native_decide`. Concrete checks run by `decide` on integer data.
 
+**Coefficients.** The (−2)-lattice classification works over `Rat`. The interface
+layer works over any ordered field `K`, as core's `grind` sees one:
+`Lean.Grind.CommRing`/`Field`, `Std.IsLinearOrder` and `Lean.Grind.OrderedRing`. That
+layer is `F1Square K`, `Weil`, `F1Linear`, and what they use from `Sum`, `Form`,
+`Restrict`, the integer casts in `Cert`, the null roots in `Kodaira` and the cycles in
+`Multiplicative`. `Rat` and Mathlib's `ℝ` are instances. `ℝ` is needed because
+Arakelov intersection numbers (`log p`, Green's functions) are real; see
+[arakelov-hodge-index](https://github.com/larsbx/arakelov-hodge-index).
+
 ## Status
 
 | Layer | Statement | Status |
@@ -41,13 +50,13 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
 | | `WitnessProof.Setup.closed_witness`: witness on a support subset closed under support edges excludes the pseudo-fibre | proved |
 | | `WitnessProof.negDef_iff_not_containsAffine`: definite ⇔ affine-free, no connectivity | proved |
 | `SpecZ` | `ArithSurface.vertical_negDef`: every fibre's (−2)-configuration is definite | proved |
-| | `F1Square`: interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` (pairing, rulings, Hodge index) | **hypothesis** |
+| | `F1Square K`: interface of `Spec ℤ ×_{𝔽₁} Spec ℤ` (pairing in an ordered field `K`, rulings, Hodge index) | **hypothesis** |
 | | `F1Square.avoids_kodaira/avoids_cycle`: orthogonal (−2)-configs contain no affine diagram | proved *conditional on* `F1Square.hodge` |
 | `Weil` | `weilHodge_iff`: for `g ≥ 0`, Hodge index on `⟨F₁, F₂, Δ, Γ⟩` (Weil's Gram matrix) ⇔ `(N − q − 1)² ≤ 4g²q`; pure algebra, attained at `(q, g, N) = (4, 1, 9)` | proved |
 | | `F1Square.Weil`: diagonal, Frobenius graph and span-level Hodge index on an `F₁`-square | **hypothesis** |
 | | `F1Square.Weil.bound`: the RH-type bound | proved *conditional on* `F1Square.Weil` |
 | `F1Linear` | `spanHodge_iff`: for a Gram matrix of classes plus rulings (`F₁² = F₂² = 0`, `F₁·F₂ = 1`), Hodge index on the span ⇔ the projected kernel `Cᵢ·Cⱼ − (Cᵢ·F₁)(Cⱼ·F₂) − (Cᵢ·F₂)(Cⱼ·F₁)` is negative semidefinite; pure algebra | proved |
-| | `F1Square.Linear`: sums, rational multiples, bilinear symmetric pairing, ruling numerics, nonzero-square classes independent | **hypothesis** |
+| | `F1Square.Linear`: sums, `K`-multiples, bilinear symmetric pairing, ruling numerics, nonzero-square classes independent | **hypothesis** |
 | | `Linear.kernel_negSemiDef`: for any classes, e.g. `Δ, Γ_{λ₁}, …, Γ_{λ_k}`, the projected kernel is semidefinite (finite Weil positivity) | proved *conditional on* `F1Square.hodge` + `Linear` |
 | | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
 
@@ -58,7 +67,8 @@ no `native_decide`. Concrete checks run by `decide` on integer data.
    of degree ≥ 4 (D̃₄), or a cycle (Ãₘ); or a degree-3 vertex whose three arms
    either reach another degree-3 vertex (D̃) or end in leaves. Pseudo-fibre growth
    along leaf arms then forces `∑ 1/(p+1) ≤ 1`, which gives Ẽ₆/Ẽ₇/Ẽ₈.
-3. A test instance of `F1Square` from an Arakelov surface (Faltings–Hriljac).
+3. A test instance of `F1Square` from an Arakelov surface (Faltings–Hriljac): in the
+   Mathlib side repository [arakelov-hodge-index](https://github.com/larsbx/arakelov-hodge-index), over `ℝ`.
 4. The missing input: classes playing the role of graphs of Frobenius. `Weil` fixes what
    they must satisfy: `F1Square.Weil`'s Gram matrix and span-level Hodge index give the
    bound (`F1Square.Weil.bound`); conversely the bound is exactly that Hodge index.

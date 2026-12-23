@@ -28,6 +28,9 @@ All of this is conditional on the `F1Square` hypotheses and constructs nothing.
 -/
 namespace SpecZNeg2
 
+universe u
+variable {K : Type u} [Lean.Grind.CommRing K]
+
 section Kernel
 variable {k : Nat}
 
@@ -36,32 +39,28 @@ abbrev ix (j : Fin k) : Fin (k+2) := j.castSucc.castSucc
 abbrev r1 (k : Nat) : Fin (k+2) := (Fin.last k).castSucc
 abbrev r2 (k : Nat) : Fin (k+2) := Fin.last (k+1)
 
-theorem sum_split2 (f : Fin (k+2) → Rat) :
+theorem sum_split2 (f : Fin (k+2) → K) :
     sum (k+2) f = sum k (fun j => f (ix j)) + f (r1 k) + f (r2 k) := by
   simp only [sum_succ, ix, r1, r2]
 
 /-- The two rulings sit at the last two indices, with `F₁² = F₂² = 0` and `F₁·F₂ = 1`. -/
-structure Ruled (M : Mat (k+2)) : Prop where
+structure Ruled (M : MatOver K (k+2)) : Prop where
   symm : Symm M
   h11 : M (r1 k) (r1 k) = 0
   h22 : M (r2 k) (r2 k) = 0
   h12 : M (r1 k) (r2 k) = 1
 
 /-- The projected kernel `Cᵢ'·Cⱼ'`. -/
-def proj (M : Mat (k+2)) : Mat k := fun i j =>
+def proj (M : MatOver K (k+2)) : MatOver K k := fun i j =>
   M (ix i) (ix j) - M (ix i) (r1 k) * M (ix j) (r2 k) - M (ix i) (r2 k) * M (ix j) (r1 k)
 
-/-- Hodge index on the span: `Q ≤ 0` on vectors orthogonal to both rulings. -/
-def SpanHodge (M : Mat (k+2)) : Prop :=
-  ∀ v, app M v (r1 k) = 0 → app M v (r2 k) = 0 → Q M v ≤ 0
-
-theorem app_split (M : Mat (k+2)) (v : Vec (k+2)) (i : Fin (k+2)) :
+theorem app_split (M : MatOver K (k+2)) (v : VecOver K (k+2)) (i : Fin (k+2)) :
     app M v i = sum k (fun l => M i (ix l) * v (ix l)) + M i (r1 k) * v (r1 k)
       + M i (r2 k) * v (r2 k) := by
   unfold app; rw [sum_split2]
 
 /-- On vectors orthogonal to the rulings, `Q M v` is the projected kernel's form. -/
-theorem Q_orth {M : Mat (k+2)} (hM : Ruled M) {v : Vec (k+2)}
+theorem Q_orth {M : MatOver K (k+2)} (hM : Ruled M) {v : VecOver K (k+2)}
     (h1 : app M v (r1 k) = 0) (h2 : app M v (r2 k) = 0) :
     Q M v = Q (proj M) (fun j => v (ix j)) := by
   have e1 := app_split M v (r1 k); have e2 := app_split M v (r2 k)
@@ -79,22 +78,31 @@ theorem Q_orth {M : Mat (k+2)} (hM : Ruled M) {v : Vec (k+2)}
     exact sum_congr k fun l => by grind
   simp only [this]; grind
 where
-  sum_neg_mul_add (k : Nat) {a b c : Fin k → Rat} {x y : Rat} :
+  sum_neg_mul_add (k : Nat) {a b c : Fin k → K} {x y : K} :
       sum k a + x * -sum k b + y * -sum k c = sum k (fun l => a l - x * b l - y * c l) := by
     rw [sum_sub, sum_sub, sum_mul_left, sum_mul_left]; grind
 
-/-- Extend `w : Vec k` by values `a` at `F₁` and `b` at `F₂`. -/
-def ext2 (w : Vec k) (a b : Rat) : Vec (k+2) := fun i =>
+/-- Extend `w : VecOver K k` by values `a` at `F₁` and `b` at `F₂`. -/
+def ext2 (w : VecOver K k) (a b : K) : VecOver K (k+2) := fun i =>
   if h : i.val < k then w ⟨i.val, h⟩ else if i.val = k then a else b
 
-@[simp] theorem ext2_ix (w : Vec k) (a b : Rat) (j : Fin k) : ext2 w a b (ix j) = w j := by
+omit [Lean.Grind.CommRing K] in
+@[simp] theorem ext2_ix (w : VecOver K k) (a b : K) (j : Fin k) : ext2 w a b (ix j) = w j := by
   simp [ext2, ix]
-@[simp] theorem ext2_r1 (w : Vec k) (a b : Rat) : ext2 w a b (r1 k) = a := by simp [ext2, r1]
-@[simp] theorem ext2_r2 (w : Vec k) (a b : Rat) : ext2 w a b (r2 k) = b := by
+omit [Lean.Grind.CommRing K] in
+@[simp] theorem ext2_r1 (w : VecOver K k) (a b : K) : ext2 w a b (r1 k) = a := by simp [ext2, r1]
+omit [Lean.Grind.CommRing K] in
+@[simp] theorem ext2_r2 (w : VecOver K k) (a b : K) : ext2 w a b (r2 k) = b := by
   simp [ext2, r2]; intro h; omega
 
+variable [LE K]
+
+/-- Hodge index on the span: `Q ≤ 0` on vectors orthogonal to both rulings. -/
+def SpanHodge (M : MatOver K (k+2)) : Prop :=
+  ∀ v, app M v (r1 k) = 0 → app M v (r2 k) = 0 → Q M v ≤ 0
+
 /-- **Kernel theorem.** Hodge index on the span ⇔ the projected kernel is semidefinite. -/
-theorem spanHodge_iff {M : Mat (k+2)} (hM : Ruled M) : SpanHodge M ↔ NegSemiDef (proj M) := by
+theorem spanHodge_iff {M : MatOver K (k+2)} (hM : Ruled M) : SpanHodge M ↔ NegSemiDef (proj M) := by
   constructor
   · intro h w
     let v := ext2 w (-sum k (fun l => M (ix l) (r2 k) * w l))
@@ -113,11 +121,13 @@ end Kernel
 
 /-! ### Linear `F₁`-squares -/
 
+variable [LE K] [LT K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+
 /-- An `F1Square` with the linear structure Weil's argument uses. **Hypotheses.** -/
-structure F1Square.Linear (S : F1Square) where
+structure F1Square.Linear (S : F1Square K) where
   zero : S.Cl
   add : S.Cl → S.Cl → S.Cl
-  smul : Rat → S.Cl → S.Cl
+  smul : K → S.Cl → S.Cl
   pair_symm : ∀ a b, S.pair a b = S.pair b a
   pair_zero : ∀ c, S.pair zero c = 0
   pair_add : ∀ a b c, S.pair (add a b) c = S.pair a c + S.pair b c
@@ -129,15 +139,18 @@ structure F1Square.Linear (S : F1Square) where
   indep_one : ∀ D, S.pair D D ≠ 0 → S.Indep (fun _ : Fin 1 => D)
 
 namespace F1Square.Linear
-variable {S : F1Square}
+variable {S : F1Square K}
 
 /-- A finite family `C₁, …, C_k` followed by the rulings. -/
 def fam {k : Nat} (c : Fin k → S.Cl) : Fin (k+2) → S.Cl := fun i =>
   if h : i.val < k then c ⟨i.val, h⟩ else if i.val = k then S.F₁ else S.F₂
 
+omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
 @[simp] theorem fam_r1 {k : Nat} (c : Fin k → S.Cl) : fam c (r1 k) = S.F₁ := by simp [fam, r1]
+omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
 @[simp] theorem fam_r2 {k : Nat} (c : Fin k → S.Cl) : fam c (r2 k) = S.F₂ := by
   simp [fam, r2]; intro h; omega
+omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
 @[simp] theorem fam_ix {k : Nat} (c : Fin k → S.Cl) (j : Fin k) : fam c (ix j) = c j := by
   simp [fam, ix]
 
@@ -146,12 +159,13 @@ include L
 
 
 /-- `∑ vᵢ eᵢ`. -/
-def comb : (n : Nat) → (Fin n → S.Cl) → Vec n → S.Cl
+def comb : (n : Nat) → (Fin n → S.Cl) → VecOver K n → S.Cl
   | 0, _, _ => L.zero
   | n+1, e, v => L.add (comb n (fun i => e i.castSucc) (fun i => v i.castSucc))
       (L.smul (v (Fin.last n)) (e (Fin.last n)))
 
-theorem pair_comb (n : Nat) (e : Fin n → S.Cl) (v : Vec n) (c : S.Cl) :
+omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
+theorem pair_comb (n : Nat) (e : Fin n → S.Cl) (v : VecOver K n) (c : S.Cl) :
     S.pair (L.comb n e v) c = sum n (fun i => v i * S.pair (e i) c) := by
   induction n with
   | zero => simp [comb, L.pair_zero]
@@ -163,9 +177,10 @@ theorem sq_nonpos {D : S.Cl} (h1 : S.pair D S.F₁ = 0) (h2 : S.pair D S.F₂ = 
   by_cases h : S.pair D D = 0
   · grind
   · have := S.hodge (fun _ : Fin 1 => D) (fun _ => ⟨h1, h2⟩) (L.indep_one D h)
-      (fun _ => 1) ⟨0, by decide⟩
+      (fun _ => 1) ⟨0, one_ne_zero'⟩
     simp [Q, gram] at this; grind
 
+omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
 theorem ruled {k : Nat} (c : Fin k → S.Cl) : Ruled (gram S.pair (fam c)) where
   symm i j := L.pair_symm _ _
   h11 := by simp [gram, L.F11]
@@ -192,7 +207,7 @@ theorem kernel_negSemiDef {k : Nat} (c : Fin k → S.Cl) : NegSemiDef (proj (gra
 
 /-- **Weil's step, unconditional on `F1Square.Weil`.** On a linear `F₁`-square, any `Δ`
 and `Γ` with Weil's intersection numbers satisfy `WeilHodge`, hence the RH-type bound. -/
-theorem weilHodge {Δ Γ : S.Cl} {q g N : Rat}
+theorem weilHodge {Δ Γ : S.Cl} {q g N : K}
     (hΔ1 : S.pair Δ S.F₁ = 1) (hΔ2 : S.pair Δ S.F₂ = 1)
     (hΓ1 : S.pair Γ S.F₁ = q) (hΓ2 : S.pair Γ S.F₂ = 1)
     (hΔΔ : S.pair Δ Δ = 2 - 2 * g) (hΓΓ : S.pair Γ Γ = q * (2 - 2 * g)) (hΔΓ : S.pair Δ Γ = N) :
@@ -204,7 +219,7 @@ theorem weilHodge {Δ Γ : S.Cl} {q g N : Rat}
   simp [Q, sum, proj, gram, fam_ix, hΔ1, hΔ2, hΓ1, hΓ2, hΔΔ, hΓΓ, hΔΓ, hΓΔ] at hK
   simp only [weilForm]; grind
 
-theorem weil_bound {Δ Γ : S.Cl} {q g N : Rat} (hg : 0 ≤ g)
+theorem weil_bound {Δ Γ : S.Cl} {q g N : K} (hg : 0 ≤ g)
     (hΔ1 : S.pair Δ S.F₁ = 1) (hΔ2 : S.pair Δ S.F₂ = 1)
     (hΓ1 : S.pair Γ S.F₁ = q) (hΓ2 : S.pair Γ S.F₂ = 1)
     (hΔΔ : S.pair Δ Δ = 2 - 2 * g) (hΓΓ : S.pair Γ Γ = q * (2 - 2 * g)) (hΔΓ : S.pair Δ Γ = N) :

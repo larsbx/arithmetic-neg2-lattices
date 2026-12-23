@@ -38,8 +38,8 @@ theorem sum_mem_list (g : Fin N → Rat) :
     have split : ∀ j, (if j ∈ a :: L then g j else 0)
         = (if j = a then g a else 0) + (if j ∈ L then g j else 0) := fun j => by
       by_cases hj : j = a
-      · subst hj; simp [ha]; grind
-      · simp [hj]; grind
+      · subst hj; simp [ha] <;> grind
+      · simp [hj] <;> grind
     rw [sum_congr N split, sum_add, sum_ite_eq, sum_mem_list g L (List.nodup_cons.mp hnd).2]
     simp
 
@@ -52,7 +52,7 @@ theorem graphMat_kernel (hirr : ∀ i, ¬ adj i i) {m : Vec N}
       = (if j = i then -2 * m i else 0) + (if adj i j then m j else 0) := fun j => by
     unfold graphMat
     by_cases hij : i = j
-    · subst hij; simp [hirr i]; grind
+    · subst hij; simp [hirr i] <;> grind
     · have : ¬ j = i := fun e => hij e.symm
       simp only [hij, this, ite_false]; split <;> grind
   rw [sum_congr N pt, sum_add, sum_ite_eq, h i]; grind
