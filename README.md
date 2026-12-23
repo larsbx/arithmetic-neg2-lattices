@@ -59,6 +59,8 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 | | `F1Square.Linear`: sums, `K`-multiples, bilinear symmetric pairing, ruling numerics, nonzero-square classes independent | **hypothesis** |
 | | `Linear.kernel_negSemiDef`: for any classes, e.g. `Δ, Γ_{λ₁}, …, Γ_{λ_k}`, the projected kernel is semidefinite (finite Weil positivity) | proved *conditional on* `F1Square.hodge` + `Linear` |
 | | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
+| `Realize` | `latticeSquare`, `latticeLinear`: a symmetric matrix with two rulings and `D ⊥ F₁, F₂ ⇒ D² ≤ 0` is a linear `F₁`-square (numerical independence; strictness via `radical`) | proved |
+| | `weil_realizable`: for `g ≥ 0`, some linear `F₁`-square has classes `Δ, Γ` with Weil's numerics **iff** `(N − q − 1)² ≤ 4g²q`. The interface imposes exactly the bound | proved |
 
 ## Open, in order
 1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
@@ -67,15 +69,19 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
    of degree ≥ 4 (D̃₄), or a cycle (Ãₘ); or a degree-3 vertex whose three arms
    either reach another degree-3 vertex (D̃) or end in leaves. Pseudo-fibre growth
    along leaf arms then forces `∑ 1/(p+1) ≤ 1`, which gives Ẽ₆/Ẽ₇/Ẽ₈.
-3. A test instance of `F1Square` from an Arakelov surface (Faltings–Hriljac): in the
-   Mathlib side repository [arakelov-hodge-index](https://github.com/larsbx/arakelov-hodge-index), over `ℝ`.
+3. ~~A test instance of `F1Square` from an Arakelov surface~~ done in the Mathlib side
+   repository [arakelov-hodge-index](https://github.com/larsbx/arakelov-hodge-index):
+   `ArakelovData.toF1Square : F1Square ℝ` (Faltings–Hriljac and `ĥ ≥ 0` as hypotheses;
+   `ℙ¹_ℤ` and its blow-ups unconditional).
 4. The missing input: classes playing the role of graphs of Frobenius. `Weil` fixes what
    they must satisfy: `F1Square.Weil`'s Gram matrix and span-level Hodge index give the
    bound (`F1Square.Weil.bound`); conversely the bound is exactly that Hodge index.
    With the linear structure of `F1Square.Linear`, `hodge` implies it (`Linear.weilHodge`),
    and for any finite family of Frobenius graphs it gives a semidefinite projected kernel.
    By Weil's criterion (1952, not formalised here) semidefiniteness of the full
-   explicit-formula kernel is RH for ζ. What is missing is the classes themselves.
+   explicit-formula kernel is RH for ζ. Conversely `weil_realizable` shows the
+   interface is consistent with any `(q, g, N)` obeying the bound, so it rules out
+   nothing more. What is missing is the classes themselves.
 
 ## Build / test
 ```
