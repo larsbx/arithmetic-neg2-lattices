@@ -63,3 +63,7 @@ open SpecZNeg2
 #print axioms cycOver_isotropic
 #print axioms F1Square.avoids_kodaira
 #print axioms F1Square.avoids_cycle
+#print axioms radical
+#print axioms latticeSquare
+#print axioms latticeLinear
+#print axioms weil_realizable
