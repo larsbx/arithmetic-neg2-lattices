@@ -61,6 +61,8 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 | | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
 | `Realize` | `latticeSquare`, `latticeLinear`: a symmetric matrix with two rulings and `D ⊥ F₁, F₂ ⇒ D² ≤ 0` is a linear `F₁`-square (numerical independence; strictness via `radical`) | proved |
 | | `weil_realizable`: for `g ≥ 0`, some linear `F₁`-square has classes `Δ, Γ` with Weil's numerics **iff** `(N − q − 1)² ≤ 4g²q`. The interface imposes exactly the bound | proved |
+| `Countermodel` | `hodge_not_imp_weilHodge`: abstract `F1Square.hodge` does **not** imply `WeilHodge`. Four named classes with `weilGram 4 1 10`: none is orthogonal to both rulings, so `hodge` is vacuous, yet `weilVec 4 5 2` has `Q = 18` | proved |
+| | `indep_one_needed`: closure under combinations and a bilinear pairing are not enough either. Without `indep_one`, `WeilHodge 4 1 10` still fails | proved |
 
 ## Open, in order
 1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
