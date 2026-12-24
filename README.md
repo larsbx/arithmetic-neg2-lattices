@@ -59,7 +59,9 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 | | `F1Square.Linear`: sums, `K`-multiples, bilinear symmetric pairing, ruling numerics, nonzero-square classes independent | **hypothesis** |
 | | `Linear.kernel_negSemiDef`: for any classes, e.g. `Δ, Γ_{λ₁}, …, Γ_{λ_k}`, the projected kernel is semidefinite (finite Weil positivity) | proved *conditional on* `F1Square.hodge` + `Linear` |
 | | `Linear.weilHodge`, `Linear.weil_bound`: any `Δ, Γ` with Weil's numerics give `WeilHodge` and `(N − q − 1)² ≤ 4g²q` | proved *conditional on* `F1Square.hodge` + `Linear` |
-| `Realize` | `latticeSquare`, `latticeLinear`: a symmetric matrix with two rulings and `D ⊥ F₁, F₂ ⇒ D² ≤ 0` is a linear `F₁`-square (numerical independence; strictness via `radical`) | proved |
+| `Bilin` | `BilinSpace K`: the minimal intersection-space interface. A carrier with `zero, add, smul` and a symmetric pairing linear in each argument; `comb`, `pair_comb`, `Q_gram_comb` | definitions / proved |
+| `WeakHodge` | `WeakF1 K`: a `BilinSpace` with rulings and the **weak** Hodge index `D ⊥ F₁, F₂ ⇒ D² ≤ 0`; `radical`; `toF1Square` (numerical independence; strict Hodge from `radical`) and `toLinear` | proved |
+| `Realize` | `latticeSquare`, `latticeLinear`: a symmetric matrix with two rulings and `D ⊥ F₁, F₂ ⇒ D² ≤ 0` is a linear `F₁`-square, as an instance of `WeakF1` | proved |
 | | `weil_realizable`: for `g ≥ 0`, some linear `F₁`-square has classes `Δ, Γ` with Weil's numerics **iff** `(N − q − 1)² ≤ 4g²q`. The interface imposes exactly the bound | proved |
 | | `kernel_realizable`: a ruled Gram matrix of classes `C₁, …, C_k` is realized in some linear `F₁`-square **iff** its projected Frobenius kernel is negative semidefinite. The interface imposes exactly finite Weil positivity | proved |
 | `Countermodel` | `hodge_not_imp_weilHodge`: abstract `F1Square.hodge` does **not** imply `WeilHodge`. Four named classes with `weilGram 4 1 10`: none is orthogonal to both rulings, so `hodge` is vacuous, yet `weilVec 4 5 2` has `Q = 18` | proved |
@@ -72,8 +74,9 @@ obligations N1–N6. Each obligation is tagged by kind: core Lean, Mathlib, cite
 classical theorem, or open geometric realization. In short:
 
 1. **N1** Re-pin arakelov-hodge-index to current `main`.
-2. **N2** State the weak-Hodge ⇒ strict-Hodge constructor once (`F1Square.ofWeakHodge`),
-   so that `latticeSquare` and the Arakelov `toF1Square` are instances.
+2. **N2** One weak-Hodge ⇒ strict-Hodge constructor. Core half done: `WeakF1.toF1Square`
+   and `toLinear`, with `latticeSquare` an instance. Side-repository half pending: make the
+   Arakelov `toF1Square` an instance as well.
 3. **N3** In Mathlib: Weil's criterion as a named hypothesis, and the conditional
    theorem *classes with kernel `−W(fᵢ ⋆ f̃ⱼ)` + criterion ⇒ RH*.
 4. **N4** (optional) formalise Weil's criterion. **N5** (tracking) Arakelov genus ≥ 1.

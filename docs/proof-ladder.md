@@ -39,17 +39,21 @@ Move arakelov-hodge-index from `9e38cfe` to the current `main`, so it sees
 `Realize`, `Countermodel` and `kernel_realizable`. **Acceptance:** `lake build` and
 `./test/run.sh` stay green there.
 
-### N2 · One constructor for weak-Hodge models (L, then M)
+### N2 · One constructor for weak-Hodge models (L, then M) — core half done
+**Core (done):** `Bilin.lean` adds `BilinSpace K`, the minimal bilinear intersection-space
+interface, and `WeakHodge.lean` adds `WeakF1 K` with `radical`, `toF1Square` and
+`toLinear`. `latticeSquare` and `latticeLinear` are now instances, and
+`F1Square.Linear.comb` is `BilinSpace.comb`. The constructor is named
+`WeakF1.toF1Square` rather than `F1Square.ofWeakHodge`. **Remaining (M):** the side
+repository's half, below.
+
 The step "non-strict Hodge index ⇒ strict Hodge index on numerically independent
 families, via the radical" is proved twice:
 - `radical` and `latticeSquare` here, on coordinate vectors;
 - `ArakelovData.radical` and `toF1Square` in the side repository, on a Mathlib module.
 
-The plan is to state it once, for an abstract carrier with `add`, `smul`, a bilinear
-symmetric pairing, rulings and the weak Hodge index. That gives
-`F1Square.ofWeakHodge` and `.Linear`, and both models become instances.
-**Acceptance:** `latticeSquare` and `toF1Square` are one-line uses of the constructor,
-and the side repository's `radical` is deleted.
+**Acceptance:** `latticeSquare` (done) and the Arakelov `toF1Square` are one-line uses
+of `WeakF1.toF1Square`, and the side repository's `radical` is deleted.
 
 ### N3 · Weil's criterion as a named hypothesis, with the conditional implication (M + C)
 In a Mathlib side repository:

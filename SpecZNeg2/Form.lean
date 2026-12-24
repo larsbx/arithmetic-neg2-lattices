@@ -60,6 +60,18 @@ theorem sq_nonneg (x : K) : 0 ≤ x * x := by
 theorem one_ne_zero' : (1 : K) ≠ 0 := fun h => by
   have := Lean.Grind.OrderedRing.zero_lt_one (R := K); grind
 
+theorem mul_ne_zero' {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
+  intro h
+  have tri : ∀ x : K, x ≠ 0 → x < 0 ∨ 0 < x := fun x hx => by
+    rcases Std.le_total (a := x) (b := 0) with h | h
+    · exact .inl (Std.lt_of_le_of_ne h hx)
+    · exact .inr (Std.lt_of_le_of_ne h (Ne.symm hx))
+  rcases tri a ha with ha | ha <;> rcases tri b hb with hb | hb
+  · have := Lean.Grind.OrderedRing.mul_pos_of_neg_of_neg ha hb; grind
+  · have := Lean.Grind.OrderedRing.mul_pos (a := -a) (b := b) (by grind) hb; grind
+  · have := Lean.Grind.OrderedRing.mul_pos (a := a) (b := -b) ha (by grind); grind
+  · have := Lean.Grind.OrderedRing.mul_pos ha hb; grind
+
 theorem eq_zero_of_mul_self_eq_zero {x : K} (h : x * x = 0) : x = 0 :=
   Classical.byContradiction fun hx => by
     rcases Std.le_total (a := x) (b := 0) with h1 | h1
