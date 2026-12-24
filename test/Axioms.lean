@@ -74,3 +74,4 @@ open SpecZNeg2
 #print axioms flatSquare_laws
 #print axioms flatSquare_gram
 #print axioms indep_one_needed
+#print axioms kernel_realizable

@@ -14,7 +14,10 @@ input is only `≤ 0`. The bridge is `radical`: if `D ⊥ F₁, F₂` and `D² =
 Applied to Weil's Gram matrix (`weil_realizable`): for `g ≥ 0`, a linear `F₁`-square
 contains classes `Δ, Γ` with Weil's intersection numbers **iff**
 `(N − q − 1)² ≤ 4g²q`. So the interface imposes exactly the RH-type bound, nothing
-weaker and nothing stronger. Constructing such classes over `Spec ℤ` is still open.
+weaker and nothing stronger. More generally (`kernel_realizable`), a ruled Gram matrix
+of any finite family is realized iff its projected kernel is negative semidefinite:
+the interface imposes exactly finite Weil positivity. Constructing such classes over
+`Spec ℤ` is still open.
 -/
 namespace SpecZNeg2
 
@@ -248,5 +251,54 @@ theorem weil_realizable {q g N : K} (hg : 0 ≤ g) :
       unit 2, unit 3, ?_⟩
     simp only [weilSquare, latticeSquare, bil_basis hG]
     exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ### Frobenius families: realizable iff the projected kernel is semidefinite -/
+
+section Family
+variable {k : Nat}
+
+omit [LT K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
+theorem span_matHodge {M : MatOver K (k+2)} (hM : Ruled M) (h : SpanHodge M) :
+    MatHodge M (r1 k) (r2 k) := by
+  intro v h1 h2
+  rw [bil_basis_right hM.symm] at h1 h2
+  rw [bil_self]; exact h v h1 h2
+
+/-- The lattice model on a ruled matrix with semidefinite projected kernel. -/
+def kernelSquare {M : MatOver K (k+2)} (hM : Ruled M) (h : NegSemiDef (proj M)) : F1Square K :=
+  latticeSquare hM.symm hM.h11 hM.h22 hM.h12 (span_matHodge hM ((spanHodge_iff hM).mpr h))
+
+/-- Its linear structure. -/
+def kernelLinear {M : MatOver K (k+2)} (hM : Ruled M) (h : NegSemiDef (proj M)) :
+    (kernelSquare hM h).Linear :=
+  latticeLinear hM.symm hM.h11 hM.h22 hM.h12 (span_matHodge hM ((spanHodge_iff hM).mpr h))
+
+theorem kernelSquare_fam {M : MatOver K (k+2)} (hM : Ruled M) (h : NegSemiDef (proj M))
+    (i : Fin (k+2)) :
+    F1Square.Linear.fam (S := kernelSquare hM h) (fun j => (unit (ix j) : VecOver K (k+2))) i
+      = unit i := by
+  simp only [F1Square.Linear.fam, kernelSquare, latticeSquare]
+  split
+  · next hi => congr 1
+  · split
+    · next _ hi => congr 1; exact Fin.ext (by simp [r1]; omega)
+    · next h1 h2 => congr 1; exact Fin.ext (by simp [r2]; omega)
+
+/-- **Finite Weil positivity is exactly what the interface imposes.** A ruled Gram
+matrix `M` (classes first, then `F₁, F₂`) is the Gram matrix of classes `C₁, …, C_k`
+together with the rulings in some linear `F₁`-square **iff** its projected kernel
+`Cᵢ·Cⱼ − (Cᵢ·F₁)(Cⱼ·F₂) − (Cᵢ·F₂)(Cⱼ·F₁)` is negative semidefinite. -/
+theorem kernel_realizable {M : MatOver K (k+2)} (hM : Ruled M) :
+    (∃ (S : F1Square K) (_ : S.Linear) (c : Fin k → S.Cl),
+      gram S.pair (F1Square.Linear.fam c) = M) ↔ NegSemiDef (proj M) := by
+  constructor
+  · rintro ⟨S, L, c, rfl⟩; exact L.kernel_negSemiDef c
+  · intro h
+    refine ⟨kernelSquare hM h, kernelLinear hM h, fun j => unit (ix j), ?_⟩
+    funext i j
+    simp only [gram, kernelSquare_fam]
+    exact bil_basis hM.symm i j
+
+end Family
 
 end SpecZNeg2
