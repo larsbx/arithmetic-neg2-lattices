@@ -66,26 +66,18 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 | | `indep_one_needed`: closure under combinations and a bilinear pairing are not enough either. Without `indep_one`, `WeilHodge 4 1 10` still fails | proved |
 
 ## Open, in order
-1. ~~`I_n*` for all `n`~~ done (`Dtilde`).
-2. ~~`ADE.Combinatorial`~~ done (`Classify`): the lattice-level ADE classification is
-   complete. Proof: a pseudo-fibre's support either has an entry ≥ 2 (Ã₁), a vertex
-   of degree ≥ 4 (D̃₄), or a cycle (Ãₘ); or a degree-3 vertex whose three arms
-   either reach another degree-3 vertex (D̃) or end in leaves. Pseudo-fibre growth
-   along leaf arms then forces `∑ 1/(p+1) ≤ 1`, which gives Ẽ₆/Ẽ₇/Ẽ₈.
-3. ~~A test instance of `F1Square` from an Arakelov surface~~ done in the Mathlib side
-   repository [arakelov-hodge-index](https://github.com/larsbx/arakelov-hodge-index):
-   `ArakelovData.toF1Square : F1Square ℝ` (Faltings–Hriljac and `ĥ ≥ 0` as hypotheses;
-   `ℙ¹_ℤ` and its blow-ups unconditional).
-4. The missing input: classes playing the role of graphs of Frobenius. `Weil` fixes what
-   they must satisfy: `F1Square.Weil`'s Gram matrix and span-level Hodge index give the
-   bound (`F1Square.Weil.bound`); conversely the bound is exactly that Hodge index.
-   With the linear structure of `F1Square.Linear`, `hodge` implies it (`Linear.weilHodge`),
-   and for any finite family of Frobenius graphs it gives a semidefinite projected kernel.
-   By Weil's criterion (1952, not formalised here) semidefiniteness of the full
-   explicit-formula kernel is RH for ζ. Conversely `weil_realizable` shows the
-   interface is consistent with any `(q, g, N)` obeying the bound, so it rules out
-   nothing more; `kernel_realizable` says the same for any finite family of classes:
-   realizable iff the projected kernel is semidefinite. What is missing is the classes themselves.
+
+See the **[proof ladder](docs/proof-ladder.md)** for climbed rungs R1–R6 and the next
+obligations N1–N6. Each obligation is tagged by kind: core Lean, Mathlib, cited
+classical theorem, or open geometric realization. In short:
+
+1. **N1** Re-pin arakelov-hodge-index to current `main`.
+2. **N2** State the weak-Hodge ⇒ strict-Hodge constructor once (`F1Square.ofWeakHodge`),
+   so that `latticeSquare` and the Arakelov `toF1Square` are instances.
+3. **N3** In Mathlib: Weil's criterion as a named hypothesis, and the conditional
+   theorem *classes with kernel `−W(fᵢ ⋆ f̃ⱼ)` + criterion ⇒ RH*.
+4. **N4** (optional) formalise Weil's criterion. **N5** (tracking) Arakelov genus ≥ 1.
+5. **N6** (open, not a formal target) the classes `Δ, Γ_λ` themselves.
 
 ## Build / test
 ```
