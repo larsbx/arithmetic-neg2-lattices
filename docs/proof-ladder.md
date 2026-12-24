@@ -48,9 +48,9 @@ interface, and `WeakHodge.lean` adds `WeakF1 K` with `radical`, `toF1Square` and
 repository's half, below.
 
 The step "non-strict Hodge index ⇒ strict Hodge index on numerically independent
-families, via the radical" is proved twice:
-- `radical` and `latticeSquare` here, on coordinate vectors;
-- `ArakelovData.radical` and `toF1Square` in the side repository, on a Mathlib module.
+families, via the radical" is now proved once in the core, as `WeakF1.radical`. The
+side repository still has its own copy, `ArakelovData.radical` (Mathlib module), behind
+`toF1Square`.
 
 **Acceptance:** `latticeSquare` (done) and the Arakelov `toF1Square` are one-line uses
 of `WeakF1.toF1Square`, and the side repository's `radical` is deleted.
