@@ -27,6 +27,7 @@ hypotheses.
 | R4 | `F1Square.Linear`, `spanHodge_iff`, `Linear.kernel_negSemiDef`, `Linear.weilHodge` | L | conditional on `hodge` + `Linear` | #7 |
 | R5 | Sharpness and necessity: `weil_realizable`, `kernel_realizable` (realizable ⇔ projected kernel semidefinite); `hodge_not_imp_weilHodge`, `indep_one_needed` | L | unconditional | #9, #10, #11 |
 | R6 | Arakelov test instance: `ArakelovData.toF1Square : F1Square ℝ`, `toLinear`; `ℙ¹_ℤ` and blow-ups | M | Faltings–Hriljac and `ĥ ≥ 0` are hypotheses; the genus-0 instances are unconditional | side #1, #2 |
+| R7 | One weak-Hodge constructor: `BilinSpace`, `WeakF1`; the lattice and Arakelov models are instances (N2) | L + M | unconditional | #13, side #5 |
 
 R5 closes the interface question. For any finite family of classes, the interface
 imposes **exactly** finite Weil positivity. Dropping the linear structure or
@@ -39,21 +40,13 @@ Move arakelov-hodge-index from `9e38cfe` to the current `main`, so it sees
 `Realize`, `Countermodel` and `kernel_realizable`. **Acceptance:** `lake build` and
 `./test/run.sh` stay green there.
 
-### N2 · One constructor for weak-Hodge models (L, then M) — core half done
-**Core (done):** `Bilin.lean` adds `BilinSpace K`, the minimal bilinear intersection-space
-interface, and `WeakHodge.lean` adds `WeakF1 K` with `radical`, `toF1Square` and
-`toLinear`. `latticeSquare` and `latticeLinear` are now instances, and
-`F1Square.Linear.comb` is `BilinSpace.comb`. The constructor is named
-`WeakF1.toF1Square` rather than `F1Square.ofWeakHodge`. **Remaining (M):** the side
-repository's half, below.
-
-The step "non-strict Hodge index ⇒ strict Hodge index on numerically independent
-families, via the radical" is now proved once in the core, as `WeakF1.radical`. The
-side repository still has its own copy, `ArakelovData.radical` (Mathlib module), behind
-`toF1Square`.
-
-**Acceptance:** `latticeSquare` (done) and the Arakelov `toF1Square` are one-line uses
-of `WeakF1.toF1Square`, and the side repository's `radical` is deleted.
+### N2 · One constructor for weak-Hodge models (L + M) — done
+`BilinSpace K` (`Bilin.lean`) is the minimal bilinear intersection-space interface.
+`WeakF1 K` (`WeakHodge.lean`) adds rulings and the weak Hodge index, and proves
+`radical`, `toF1Square` and `toLinear` once. Both models are now one-line instances:
+- `latticeSquare` and `latticeLinear` here (#13);
+- `ArakelovData.toF1Square = toWeak.toF1Square` in the side repository, which pins
+  core `705d563` and no longer has its own `radical` (side #5).
 
 ### N3 · Weil's criterion as a named hypothesis, with the conditional implication (M + C)
 In a Mathlib side repository:
