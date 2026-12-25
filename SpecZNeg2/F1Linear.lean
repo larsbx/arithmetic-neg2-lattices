@@ -1,4 +1,5 @@
 import SpecZNeg2.Weil
+import SpecZNeg2.Bilin
 import SpecZNeg2.Dichotomy
 /-!
 # Linear `F₁`-squares and the Frobenius kernel
@@ -158,18 +159,20 @@ variable (L : S.Linear)
 include L
 
 
-/-- `∑ vᵢ eᵢ`. -/
-def comb : (n : Nat) → (Fin n → S.Cl) → VecOver K n → S.Cl
-  | 0, _, _ => L.zero
-  | n+1, e, v => L.add (comb n (fun i => e i.castSucc) (fun i => v i.castSucc))
-      (L.smul (v (Fin.last n)) (e (Fin.last n)))
+/-- The bilinear space underlying a linear `F₁`-square. -/
+def toBilin : BilinSpace K where
+  Cl := S.Cl
+  zero := L.zero
+  add := L.add
+  smul := L.smul
+  pair := S.pair
+  pair_symm := L.pair_symm
+  pair_zero := L.pair_zero
+  pair_add := L.pair_add
+  pair_smul := L.pair_smul
 
-omit [LE K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] in
-theorem pair_comb (n : Nat) (e : Fin n → S.Cl) (v : VecOver K n) (c : S.Cl) :
-    S.pair (L.comb n e v) c = sum n (fun i => v i * S.pair (e i) c) := by
-  induction n with
-  | zero => simp [comb, L.pair_zero]
-  | succ n ih => simp only [comb, L.pair_add, L.pair_smul, ih, sum_succ]
+/-- `∑ vᵢ eᵢ`. -/
+abbrev comb : (n : Nat) → (Fin n → S.Cl) → VecOver K n → S.Cl := L.toBilin.comb
 
 /-- `F1Square.hodge` on one class: `D ⊥ F₁, F₂ ⇒ D² ≤ 0`. -/
 theorem sq_nonpos {D : S.Cl} (h1 : S.pair D S.F₁ = 0) (h2 : S.pair D S.F₂ = 0) :
@@ -191,12 +194,9 @@ theorem ruled {k : Nat} (c : Fin k → S.Cl) : Ruled (gram S.pair (fam c)) where
 theorem spanHodge {k : Nat} (c : Fin k → S.Cl) : SpanHodge (gram S.pair (fam c)) := by
   intro v h1 h2
   let D := L.comb (k+2) (fam c) v
-  have happ : ∀ i, app (gram S.pair (fam c)) v i = S.pair D (fam c i) := fun i => by
-    rw [L.pair_comb]; unfold app gram
-    exact sum_congr _ fun j => by rw [L.pair_symm]; grind
-  have hQ : Q (gram S.pair (fam c)) v = S.pair D D := by
-    rw [Q_eq_sum_app, L.pair_comb]
-    exact sum_congr _ fun i => by rw [happ, L.pair_symm]
+  have happ : ∀ i, app (gram S.pair (fam c)) v i = S.pair D (fam c i) :=
+    L.toBilin.app_gram (k+2) (fam c) v
+  have hQ : Q (gram S.pair (fam c)) v = S.pair D D := L.toBilin.Q_gram_comb (k+2) (fam c) v
   rw [happ, fam_r1] at h1; rw [happ, fam_r2] at h2
   rw [hQ]; exact L.sq_nonpos h1 h2
 
