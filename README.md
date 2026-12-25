@@ -74,9 +74,8 @@ obligations N1–N6. Each obligation is tagged by kind: core Lean, Mathlib, cite
 classical theorem, or open geometric realization. In short:
 
 1. **N1** Re-pin arakelov-hodge-index to current `main`.
-2. **N2** One weak-Hodge ⇒ strict-Hodge constructor. Core half done: `WeakF1.toF1Square`
-   and `toLinear`, with `latticeSquare` an instance. Side-repository half pending: make the
-   Arakelov `toF1Square` an instance as well.
+2. ~~**N2** One weak-Hodge ⇒ strict-Hodge constructor~~ done: `WeakF1.toF1Square` and
+   `toLinear`. `latticeSquare` and the Arakelov `toF1Square` are instances (#13, side #5).
 3. **N3** In Mathlib: Weil's criterion as a named hypothesis, and the conditional
    theorem *classes with kernel `−W(fᵢ ⋆ f̃ⱼ)` + criterion ⇒ RH*.
 4. **N4** (optional) formalise Weil's criterion. **N5** (tracking) Arakelov genus ≥ 1.
