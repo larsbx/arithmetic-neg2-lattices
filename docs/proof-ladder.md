@@ -48,9 +48,11 @@ arakelov-hodge-index was moved off `9e38cfe` in side #4, so it sees `Realize`,
 - `ArakelovData.toF1Square = toWeak.toF1Square` in the side repository, which pins
   core `705d563` and no longer has its own `radical` (side #5).
 
-### N3 · Weil's criterion as a named hypothesis: realization ⇔ RH (M + C) — in review, side #6
-The target is an **equivalence**, not the one-way implication first planned. It lives in
-arakelov-hodge-index (`WeilCriterion.lean`), with no new repository or dependency.
+### N3 · Weil's criterion as a named hypothesis: realization ⇔ RH (M + C) — side #7 merged, #6 in review
+Side #7 (merged) proves the one-way bridge: a projected realization plus its own
+`WeilCriterion` (complex test functions in log coordinates) gives RH
+(`riemannHypothesis_of_weak_realization`). The target below is an **equivalence**. It lives in
+arakelov-hodge-index (`WeilEquivalence.lean`, side #6), with no new repository or dependency.
 - `T`: smooth, compactly supported `g : ℝ → ℝ` with `∫ g e^{x/2} = ∫ g e^{-x/2} = 0`.
 - `ǧ x = g (-x)` and `K h = weilArchimedean h + Σ_p weilNonArchimedean p h`. These are the
   definitions of google-deepmind/formal-conjectures, `RiemannHypothesisEquivalents`.

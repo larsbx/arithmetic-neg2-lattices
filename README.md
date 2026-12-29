@@ -77,7 +77,8 @@ classical theorem, or open geometric realization. In short:
 2. ~~**N2** One weak-Hodge ⇒ strict-Hodge constructor~~ done: `WeakF1.toF1Square` and
    `toLinear`. `latticeSquare` and the Arakelov `toF1Square` are instances (#13, side #5).
 3. **N3** In Mathlib: Weil's criterion as a named hypothesis, and the equivalence
-   *criterion ⇒ (realization ⇔ RH)*, in review as side #6.
+   *criterion ⇒ (realization ⇔ RH)*: the one-way bridge is merged (side #7); the
+   equivalence is in review (side #6).
 4. **N4** (optional) formalise Weil's criterion; Lean proofs are reported (see ladder). **N5** (tracking) Arakelov genus ≥ 1.
 5. **N6** (open, not a formal target) the classes `Δ, Γ_λ` themselves.
 
