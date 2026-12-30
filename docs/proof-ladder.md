@@ -28,6 +28,7 @@ hypotheses.
 | R5 | Sharpness and necessity: `weil_realizable`, `kernel_realizable` (realizable ⇔ projected kernel semidefinite); `hodge_not_imp_weilHodge`, `indep_one_needed` | L | unconditional | #9, #10, #11 |
 | R6 | Arakelov test instance: `ArakelovData.toF1Square : F1Square ℝ`, `toLinear`; `ℙ¹_ℤ` and blow-ups | M | Faltings–Hriljac and `ĥ ≥ 0` are hypotheses; the genus-0 instances are unconditional | side #1, #2 |
 | R7 | One weak-Hodge constructor: `BilinSpace`, `WeakF1`; the lattice and Arakelov models are instances (N2) | L + M | unconditional | #13, side #5 |
+| R8 | Weil's criterion as a hypothesis: `riemannHypothesis_of_weak_realization` (one-way bridge) and `realization_iff_RH : WeilCriterion → (Realization ↔ RiemannHypothesis)`, with formal-conjectures' statement verbatim; `B(f,g) = K(f ⋆ ǧ)` bilinear and symmetric on `T` | M + C | conditional on `WeilCriterion` (a hypothesis); the classes are not constructed (N6) | side #7, #6 |
 
 R5 closes the interface question. For any finite family of classes, the interface
 imposes **exactly** finite Weil positivity. Dropping the linear structure or
@@ -35,10 +36,10 @@ imposes **exactly** finite Weil positivity. Dropping the linear structure or
 
 ## Next obligations, in order
 
-### N1 · Re-pin the side repository (M, small)
-Move arakelov-hodge-index from `9e38cfe` to the current `main`, so it sees
-`Realize`, `Countermodel` and `kernel_realizable`. **Acceptance:** `lake build` and
-`./test/run.sh` stay green there.
+### N1 · Re-pin the side repository (M, small) — done
+arakelov-hodge-index was moved off `9e38cfe` in side #4, so it sees `Realize`,
+`Countermodel` and `kernel_realizable`. Side #5 carries the current pin, core `705d563`.
+`lake build` and `./test/run.sh` are green there.
 
 ### N2 · One constructor for weak-Hodge models (L + M) — done
 `BilinSpace K` (`Bilin.lean`) is the minimal bilinear intersection-space interface.
@@ -48,22 +49,49 @@ Move arakelov-hodge-index from `9e38cfe` to the current `main`, so it sees
 - `ArakelovData.toF1Square = toWeak.toF1Square` in the side repository, which pins
   core `705d563` and no longer has its own `radical` (side #5).
 
-### N3 · Weil's criterion as a named hypothesis, with the conditional implication (M + C)
-In a Mathlib side repository:
-- Define a test-function class and Weil's explicit-formula functional `W`.
-- State `WeilCriterion : RiemannHypothesis ↔ ∀ f, 0 ≤ W (f ⋆ f̃)` as a **hypothesis**
-  (C; Weil 1952), using Mathlib's `RiemannHypothesis`.
-- Prove: if a linear `F1Square ℝ` carries classes `Γ_f` whose projected kernel is
-  `−W(fᵢ ⋆ f̃ⱼ)` for every finite family, then `WeilCriterion → RiemannHypothesis`.
+### N3 · Weil's criterion as a named hypothesis: realization ⇔ RH (M + C) — done (side #7, #6)
+Side #7 (merged) proves the one-way bridge: a projected realization plus its own
+`WeilCriterion` (complex test functions in log coordinates) gives RH
+(`riemannHypothesis_of_weak_realization`). The target below is an **equivalence**. It lives in
+arakelov-hodge-index (`WeilEquivalence.lean`, side #6, merged), with no new repository or dependency.
+- `T`: smooth, compactly supported `g : ℝ → ℝ` with `∫ g e^{x/2} = ∫ g e^{-x/2} = 0`.
+- `ǧ x = g (-x)` and `K h = weilArchimedean h + Σ_p weilNonArchimedean p h`. These are the
+  definitions of google-deepmind/formal-conjectures, `RiemannHypothesisEquivalents`.
+- `WeilCriterion`: that file's `weil_positivity_criterion` statement, word for word, as a
+  named `Prop` **hypothesis** (C; Weil 1952).
+- `Realization`: a linear `F1Square ℝ` with classes `Γ_g` (`g ∈ T`), `Γ_g ⊥ F₁, F₂` and
+  `Γ_f · Γ_g = K(f ⋆ ǧ)`.
 
-The finite-to-full step is the content: positivity on every finite family is
-positivity of the functional. **Acceptance:** the statement typechecks against
-Mathlib, the implication is proved, and `WeilCriterion` and the realization
-hypothesis appear in `#print axioms` only as hypotheses, never as axioms.
+To prove:
+- **(a)** `Realization → ∀ g ∈ T, K(g ⋆ ǧ) ≤ 0`;
+- **(b)** the converse, through a `WeakF1 ℝ` on `T × ℝ²`;
+- **(c)** `WeilCriterion → (Realization ↔ RiemannHypothesis)`.
+
+**Correction.** An earlier version of this entry said the finite-to-full step was the
+content. It is not. For (a) one class is enough (`Linear.sq_nonpos`), because `K(g ⋆ ǧ)`
+is already the square of the single class `Γ_g`. The work is in (b): `K(f ⋆ ǧ)` must be
+shown **bilinear and symmetric** on `T`. That needs the Archimedean integral to converge,
+the prime sums to be finite, and `K` to see only the even part of `f ⋆ ǧ`.
+
+**Acceptance:** `lake build` and `test/run.sh` pass, with only the three standard axioms
+and no `sorry`. `WeilCriterion` appears only as a hypothesis, and a wrong-sign mutant is
+rejected.
 
 ### N4 · Formalise Weil's criterion (C → M, optional)
 This needs the explicit formula and zeros of ζ in Mathlib. It is large and out of
 scope unless requested. Until then, N3's hypothesis is the interface.
+
+Lean proofs of the criterion are reported. One is
+[QuantQJ/palomar-weil-criterion](https://github.com/QuantQJ/palomar-weil-criterion)
+(Lean and Mathlib `v4.35.0`). Its statement file, `Statements.lean`, was read for this
+entry: its
+`WeilPositivityCriterion` has the same definitions and the same statement as
+formal-conjectures' `weil_positivity_criterion`, which is N3's `WeilCriterion`. Its README
+reports both directions proved with only the standard axioms. The proof has not been built
+or checked here, and it is on an older toolchain than this programme (4.36.0). Its README
+also mentions two other reported formalisations: C.-K. Lin (Zenodo, 2026), with a different
+statement, and ChironTheCentaur/rh-lab-rh-criteria. If the proof is ported to 4.36.0, N3's
+hypothesis could be discharged by that theorem.
 
 ### N5 · Arakelov genus ≥ 1 (M, tracking only)
 Faltings–Hriljac and `ĥ ≥ 0` stay hypotheses of `ArakelovData` until Mathlib has
