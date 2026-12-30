@@ -69,16 +69,15 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 
 ## Open, in order
 
-See the **[proof ladder](docs/proof-ladder.md)** for climbed rungs R1–R6 and the next
+See the **[proof ladder](docs/proof-ladder.md)** for climbed rungs R1–R8 and the next
 obligations N1–N6. Each obligation is tagged by kind: core Lean, Mathlib, cited
 classical theorem, or open geometric realization. In short:
 
 1. ~~**N1** Re-pin arakelov-hodge-index to current `main`~~ done (side #4; side #5 carries the current pin).
 2. ~~**N2** One weak-Hodge ⇒ strict-Hodge constructor~~ done: `WeakF1.toF1Square` and
    `toLinear`. `latticeSquare` and the Arakelov `toF1Square` are instances (#13, side #5).
-3. **N3** In Mathlib: Weil's criterion as a named hypothesis, and the equivalence
-   *criterion ⇒ (realization ⇔ RH)*: the one-way bridge is merged (side #7); the
-   equivalence is in review (side #6).
+3. ~~**N3** In Mathlib: Weil's criterion as a named hypothesis~~ done: the one-way
+   bridge (side #7) and the equivalence *criterion ⇒ (realization ⇔ RH)* (side #6).
 4. **N4** (optional) formalise Weil's criterion; Lean proofs are reported (see ladder). **N5** (tracking) Arakelov genus ≥ 1.
 5. **N6** (open, not a formal target) the classes `Δ, Γ_λ` themselves.
 

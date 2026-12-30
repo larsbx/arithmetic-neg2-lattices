@@ -28,6 +28,7 @@ hypotheses.
 | R5 | Sharpness and necessity: `weil_realizable`, `kernel_realizable` (realizable ⇔ projected kernel semidefinite); `hodge_not_imp_weilHodge`, `indep_one_needed` | L | unconditional | #9, #10, #11 |
 | R6 | Arakelov test instance: `ArakelovData.toF1Square : F1Square ℝ`, `toLinear`; `ℙ¹_ℤ` and blow-ups | M | Faltings–Hriljac and `ĥ ≥ 0` are hypotheses; the genus-0 instances are unconditional | side #1, #2 |
 | R7 | One weak-Hodge constructor: `BilinSpace`, `WeakF1`; the lattice and Arakelov models are instances (N2) | L + M | unconditional | #13, side #5 |
+| R8 | Weil's criterion as a hypothesis: `riemannHypothesis_of_weak_realization` (one-way bridge) and `realization_iff_RH : WeilCriterion → (Realization ↔ RiemannHypothesis)`, with formal-conjectures' statement verbatim; `B(f,g) = K(f ⋆ ǧ)` bilinear and symmetric on `T` | M + C | conditional on `WeilCriterion` (a hypothesis); the classes are not constructed (N6) | side #7, #6 |
 
 R5 closes the interface question. For any finite family of classes, the interface
 imposes **exactly** finite Weil positivity. Dropping the linear structure or
@@ -48,11 +49,11 @@ arakelov-hodge-index was moved off `9e38cfe` in side #4, so it sees `Realize`,
 - `ArakelovData.toF1Square = toWeak.toF1Square` in the side repository, which pins
   core `705d563` and no longer has its own `radical` (side #5).
 
-### N3 · Weil's criterion as a named hypothesis: realization ⇔ RH (M + C) — side #7 merged, #6 in review
+### N3 · Weil's criterion as a named hypothesis: realization ⇔ RH (M + C) — done (side #7, #6)
 Side #7 (merged) proves the one-way bridge: a projected realization plus its own
 `WeilCriterion` (complex test functions in log coordinates) gives RH
 (`riemannHypothesis_of_weak_realization`). The target below is an **equivalence**. It lives in
-arakelov-hodge-index (`WeilEquivalence.lean`, side #6), with no new repository or dependency.
+arakelov-hodge-index (`WeilEquivalence.lean`, side #6, merged), with no new repository or dependency.
 - `T`: smooth, compactly supported `g : ℝ → ℝ` with `∫ g e^{x/2} = ∫ g e^{-x/2} = 0`.
 - `ǧ x = g (-x)` and `K h = weilArchimedean h + Σ_p weilNonArchimedean p h`. These are the
   definitions of google-deepmind/formal-conjectures, `RiemannHypothesisEquivalents`.
