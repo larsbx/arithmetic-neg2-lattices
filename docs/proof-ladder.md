@@ -108,8 +108,8 @@ example via Connes–Consani. Any construction must deliver:
 - `indep_one` (`indep_one_needed`);
 - a semidefinite projected kernel (`kernel_realizable`).
 
-With N3 and N4, such a construction gives RH: `Realization ↔ RiemannHypothesis` is a theorem. Without the
-construction, the ladder stops at R5.
+With N3 and N4, such a construction gives RH: `Realization ↔ RiemannHypothesis` is a
+theorem. Without the construction, the ladder stops at R9.
 
 ## Rules for updating this file
 
