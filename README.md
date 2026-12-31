@@ -69,7 +69,7 @@ Arakelov intersection numbers (`log p`, Green's functions) are real; see
 
 ## Open, in order
 
-See the **[proof ladder](docs/proof-ladder.md)** for climbed rungs R1–R8 and the next
+See the **[proof ladder](docs/proof-ladder.md)** for climbed rungs R1–R9 and the next
 obligations N1–N6. Each obligation is tagged by kind: core Lean, Mathlib, cited
 classical theorem, or open geometric realization. In short:
 
@@ -78,7 +78,8 @@ classical theorem, or open geometric realization. In short:
    `toLinear`. `latticeSquare` and the Arakelov `toF1Square` are instances (#13, side #5).
 3. ~~**N3** In Mathlib: Weil's criterion as a named hypothesis~~ done: the one-way
    bridge (side #7) and the equivalence *criterion ⇒ (realization ⇔ RH)* (side #6).
-4. **N4** (optional) formalise Weil's criterion; Lean proofs are reported (see ladder). **N5** (tracking) Arakelov genus ≥ 1.
+4. ~~**N4** Formalise Weil's criterion~~ done: the palomar proof ported to Lean 4.36 (side #8), so
+   `Realization ↔ RiemannHypothesis` holds with no hypothesis. **N5** (tracking) Arakelov genus ≥ 1.
 5. **N6** (open, not a formal target) the classes `Δ, Γ_λ` themselves.
 
 ## Build / test
