@@ -29,6 +29,7 @@ hypotheses.
 | R6 | Arakelov test instance: `ArakelovData.toF1Square : F1Square ℝ`, `toLinear`; `ℙ¹_ℤ` and blow-ups | M | Faltings–Hriljac and `ĥ ≥ 0` are hypotheses; the genus-0 instances are unconditional | side #1, #2 |
 | R7 | One weak-Hodge constructor: `BilinSpace`, `WeakF1`; the lattice and Arakelov models are instances (N2) | L + M | unconditional | #13, side #5 |
 | R8 | Weil's criterion as a hypothesis: `riemannHypothesis_of_weak_realization` (one-way bridge) and `realization_iff_RH : WeilCriterion → (Realization ↔ RiemannHypothesis)`, with formal-conjectures' statement verbatim; `B(f,g) = K(f ⋆ ǧ)` bilinear and symmetric on `T` | M + C | conditional on `WeilCriterion` (a hypothesis); the classes are not constructed (N6) | side #7, #6 |
+| R9 | Weil's criterion proved (ported palomar proof): `WeilF1.weilCriterion`, so `realization_iff_riemannHypothesis : Realization ↔ RiemannHypothesis` holds with no hypothesis | M | unconditional; third-party proof, kernel-checked | side #8 |
 
 R5 closes the interface question. For any finite family of classes, the interface
 imposes **exactly** finite Weil positivity. Dropping the linear structure or
@@ -77,21 +78,24 @@ the prime sums to be finite, and `K` to see only the even part of `f ⋆ ǧ`.
 and no `sorry`. `WeilCriterion` appears only as a hypothesis, and a wrong-sign mutant is
 rejected.
 
-### N4 · Formalise Weil's criterion (C → M, optional)
-This needs the explicit formula and zeros of ζ in Mathlib. It is large and out of
-scope unless requested. Until then, N3's hypothesis is the interface.
+### N4 · Formalise Weil's criterion (C → M) — done (side #8)
+arakelov-hodge-index `WeilProof/` holds the 67 proof modules of
+[QuantQJ/palomar-weil-criterion](https://github.com/QuantQJ/palomar-weil-criterion) at `1c9ff2d`
+(Apache-2.0). They are ported from Lean and Mathlib `v4.35.0` to `v4.36.0` with two Mathlib lemma
+renames (`integral_finset_sum` → `integral_finsetSum`, `continuous_finset_sum` →
+`continuous_finsetSum`) and no other change (`WeilProof/PORTING.md`).
+- `WeilF1.weilCriterion : WeilCriterion` is `FleetWeilCriterion.weil_positivity_criterion`; the
+  two statements are formal-conjectures' text verbatim.
+- `WeilF1.realization_iff_riemannHypothesis : Realization ↔ RiemannHypothesis` has no hypothesis.
+- `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`. The mutant
+  `WrongCriterionSign` is rejected.
 
-Lean proofs of the criterion are reported. One is
-[QuantQJ/palomar-weil-criterion](https://github.com/QuantQJ/palomar-weil-criterion)
-(Lean and Mathlib `v4.35.0`). Its statement file, `Statements.lean`, was read for this
-entry: its
-`WeilPositivityCriterion` has the same definitions and the same statement as
-formal-conjectures' `weil_positivity_criterion`, which is N3's `WeilCriterion`. Its README
-reports both directions proved with only the standard axioms. The proof has not been built
-or checked here, and it is on an older toolchain than this programme (4.36.0). Its README
-also mentions two other reported formalisations: C.-K. Lin (Zenodo, 2026), with a different
-statement, and ChironTheCentaur/rh-lab-rh-criteria. If the proof is ported to 4.36.0, N3's
-hypothesis could be discharged by that theorem.
+**Trust.** The port is about 17.8k lines of third-party proof. The Lean kernel checks it, but
+it has not been reviewed by hand here.
+
+**Scope.** The criterion of side #7 (`ArakelovHodge.Weil.WeilCriterion`, over complex test
+functions) is a different statement and stays a hypothesis there. Nothing here proves RH or
+constructs a realization (N6).
 
 ### N5 · Arakelov genus ≥ 1 (M, tracking only)
 Faltings–Hriljac and `ĥ ≥ 0` stay hypotheses of `ArakelovData` until Mathlib has
@@ -104,8 +108,8 @@ example via Connes–Consani. Any construction must deliver:
 - `indep_one` (`indep_one_needed`);
 - a semidefinite projected kernel (`kernel_realizable`).
 
-With N3, such a construction plus Weil's criterion gives RH. Without the
-construction, the ladder stops at R5.
+With N3 and N4, such a construction gives RH: `Realization ↔ RiemannHypothesis` is a
+theorem. Without the construction, the ladder stops at R9.
 
 ## Rules for updating this file
 
